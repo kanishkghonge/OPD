@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | Dr. Shresth Manglik, Sir Ganga Ram Hospital</title>
+    <meta name="description" content="Book an in-person OPD visit (₹1,500) at Sir Ganga Ram Hospital or an online video consultation (₹500) with Dr. Shresth Manglik. Choose a date and time slot.">
+    <meta name="theme-color" content="#13365f">
+    <link rel="icon" type="image/png" href="photos/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-teal"></div><div class="orb orb-navy"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / Book</div>
+            <h1>Book an <span class="text-gradient">appointment</span></h1>
+            <p>Pick a consultation type, a day and a time. Your request goes to the doctor's team on WhatsApp, and they confirm your slot.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:60px">
+        <div class="wrap booking-layout">
+            <form class="panel" id="bookForm" novalidate>
+                <div class="step" id="stepMode">
+                    <div class="step-label"><span class="step-num">1</span> Consultation type</div>
+                    <div class="choice-grid">
+                        <button type="button" class="choice" data-mode="clinic" aria-pressed="false">
+                            <div class="ch-top"><h4><i class="fas fa-hospital-user"></i> In-person OPD</h4><span class="price" data-fee="clinic">₹1,500</span></div>
+                            <p>Sir Ganga Ram Hospital, New Delhi. Examination and treatment planning.</p>
+                        </button>
+                        <button type="button" class="choice" data-mode="online" aria-pressed="false">
+                            <div class="ch-top"><h4><i class="fas fa-video"></i> Online video</h4><span class="price" data-fee="online">₹500</span></div>
+                            <p>From home. Good for second opinions, reports and follow-ups.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step hidden" id="stepDate">
+                    <div class="step-label"><span class="step-num">2</span> Choose a day</div>
+                    <div class="date-strip" id="dateStrip" role="listbox" aria-label="Available days"></div>
+                </div>
+
+                <div class="step hidden" id="stepSlot">
+                    <div class="step-label"><span class="step-num">3</span> Choose a time</div>
+                    <div id="slotWrap"></div>
+                    <p class="hint">Times are in IST. Slots are about <span id="slotLen">15</span> minutes; the team will confirm the exact time.</p>
+                </div>
+
+                <div class="step hidden" id="stepDetails">
+                    <div class="step-label"><span class="step-num">4</span> Patient details</div>
+                    <div class="field-row">
+                        <div class="field"><label for="pName">Patient's full name</label><input id="pName" autocomplete="name" required placeholder="Full name"></div>
+                        <div class="field"><label for="pPhone">Mobile number</label><input id="pPhone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile"></div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field"><label for="pAge">Age</label><input id="pAge" type="number" min="0" max="110" inputmode="numeric" placeholder="Years"></div>
+                        <div class="field"><label for="pVisit">Visit type</label>
+                            <select id="pVisit"><option>First consultation</option><option>Follow-up</option><option>Second opinion</option><option>Post-surgery review</option></select>
+                        </div>
+                    </div>
+                    <div class="field"><label for="pConcern">Main concern</label>
+                        <select id="pConcern">
+                            <option value="">Select…</option>
+                            <option>Hernia / bulge in groin or abdomen</option>
+                            <option>Gallbladder stones</option>
+                            <option>Piles / haemorrhoids</option>
+                            <option>Anal fissure</option>
+                            <option>Fistula / abscess</option>
+                            <option>Pilonidal sinus</option>
+                            <option>Appendix / abdominal pain</option>
+                            <option>Rectus diastasis (tummy gap)</option>
+                            <option>Breast lump</option>
+                            <option>Thyroid swelling</option>
+                            <option>Lipoma / cyst / lump</option>
+                            <option>Weight-loss (bariatric) surgery</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field"><label for="pNotes">Anything else? <span style="font-weight:500;color:var(--muted)">(optional)</span></label><textarea id="pNotes" rows="3" placeholder="Symptoms, how long, previous surgery, insurance…"></textarea></div>
+                    <p class="hint" id="onlineHint" style="display:none"><i class="fab fa-whatsapp"></i> After you send this, share photos or PDFs of your reports in the same WhatsApp chat. The video link is sent before your slot.</p>
+                </div>
+
+                <div class="step hidden" id="stepSend">
+                    <div class="summary-box"><dl id="summary"></dl></div>
+                    <button type="submit" class="btn btn-wa btn-lg" id="sendBtn" style="width:100%" disabled><i class="fab fa-whatsapp"></i> Send booking request on WhatsApp</button>
+                    <p class="hint" id="formError" role="alert" style="color:var(--danger);font-weight:600;margin-top:.8rem"></p>
+                    <p class="hint" style="text-align:center;margin-top:.8rem">Prefer to talk? <a href="tel:+918237391620" style="color:var(--teal-dark);font-weight:700">Call +91 82373 91620</a></p>
+                </div>
+            </form>
+
+            <aside class="side-sticky">
+                <div class="fee-card offline" style="padding:1.8rem">
+                    <h3 style="font-size:1.15rem;margin-bottom:1rem">OPD timings</h3>
+                    <div class="status-line" data-status="clinic"></div>
+                    <table class="sched-table" style="margin-bottom:.4rem"><tbody data-sched="clinic"></tbody></table>
+                    <h3 style="font-size:1.15rem;margin:1.2rem 0 1rem">Online timings</h3>
+                    <div class="status-line" data-status="online"></div>
+                    <table class="sched-table" style="margin:0"><tbody data-sched="online"></tbody></table>
+                </div>
+                <div class="card" style="padding:1.8rem">
+                    <h3 style="font-size:1.15rem"><i class="fas fa-folder-open" style="color:var(--teal)"></i> Bring with you</h3>
+                    <ul class="tick-list" style="margin:1rem 0 0">
+                        <li><i class="fas fa-check"></i> Ultrasound / CT / blood reports</li>
+                        <li><i class="fas fa-check"></i> Previous surgery or discharge papers</li>
+                        <li><i class="fas fa-check"></i> List of current medicines</li>
+                        <li><i class="fas fa-check"></i> Insurance card, if surgery may be needed</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script>
+    (function () {
+        var C = window.CLINIC, U = window.SiteUtil;
+        var state = { mode: null, date: null, slot: null, room: '' };
+        var $ = function (id) { return document.getElementById(id); };
+        $('slotLen').textContent = C.slotMinutes;
+
+        function show(id, on) { $(id).classList.toggle('hidden', !on); }
+        function sameDay(a, b) { return a.toDateString() === b.toDateString(); }
+        function fmtDate(d) { return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
+
+        function pickMode(mode) {
+            state.mode = mode; state.date = null; state.slot = null;
+            document.querySelectorAll('[data-mode]').forEach(function (b) {
+                var on = b.getAttribute('data-mode') === mode;
+                b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+            });
+            $('onlineHint').style.display = mode === 'online' ? 'block' : 'none';
+            buildDates();
+            show('stepDate', true); show('stepSlot', false); show('stepDetails', false); show('stepSend', false);
+            update();
+        }
+
+        function slotsFor(mode, date) {
+            var now = new Date(), out = [];
+            U.sessionsOn(mode, date).forEach(function (s) {
+                var list = [];
+                for (var m = U.toMin(s.start); m + C.slotMinutes <= U.toMin(s.end); m += C.slotMinutes) {
+                    var past = sameDay(date, now) && m <= now.getHours() * 60 + now.getMinutes() + 30;
+                    list.push({ min: m, past: past });
+                }
+                out.push({ session: s, slots: list });
+            });
+            return out;
+        }
+
+        function buildDates() {
+            var strip = $('dateStrip'); strip.innerHTML = '';
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            var first = null;
+            for (var i = 0, shown = 0; i < 30 && shown < 14; i++) {
+                var d = new Date(today); d.setDate(today.getDate() + i);
+                var groups = slotsFor(state.mode, d);
+                var free = groups.some(function (g) { return g.slots.some(function (s) { return !s.past; }); });
+                if (!free) continue;
+                shown++;
+                var b = document.createElement('button');
+                b.type = 'button'; b.className = 'date-btn'; b.setAttribute('role', 'option');
+                b.innerHTML = '<small>' + (i === 0 ? 'Today' : i === 1 ? 'Tmrw' : U.DAY_SHORT[d.getDay()]) + '</small><b>' + d.getDate() + '</b><small>' + d.toLocaleDateString('en-IN', { month: 'short' }) + '</small>';
+                b.setAttribute('aria-label', fmtDate(d));
+                (function (day, btn) { btn.addEventListener('click', function () { pickDate(day, btn); }); })(d, b);
+                strip.appendChild(b);
+                if (!first) first = [d, b];
+            }
+            strip.scrollLeft = 0;
+        }
+
+        function pickDate(d, btn) {
+            state.date = d; state.slot = null;
+            document.querySelectorAll('.date-btn').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-selected', 'false'); });
+            btn.classList.add('on'); btn.setAttribute('aria-selected', 'true');
+            var wrap = $('slotWrap'); wrap.innerHTML = '';
+            slotsFor(state.mode, d).forEach(function (g) {
+                var s = g.session, start = U.toMin(s.start);
+                var label = start < 12 * 60 ? 'Morning' : start < 16 * 60 ? 'Afternoon' : 'Evening';
+                var grp = document.createElement('div'); grp.className = 'slot-group';
+                grp.innerHTML = '<h5>' + label + ' · ' + U.fmtTime(start) + ' – ' + U.fmtTime(U.toMin(s.end)) + (s.room ? ' · ' + s.room : '') + '</h5>';
+                var box = document.createElement('div'); box.className = 'slots';
+                g.slots.forEach(function (sl) {
+                    var b = document.createElement('button');
+                    b.type = 'button'; b.className = 'slot'; b.textContent = U.fmtTime(sl.min);
+                    if (sl.past) b.disabled = true;
+                    b.addEventListener('click', function () {
+                        document.querySelectorAll('.slot').forEach(function (x) { x.classList.remove('on'); });
+                        b.classList.add('on'); state.slot = sl.min; state.room = s.room || '';
+                        show('stepDetails', true); show('stepSend', true); update();
+                        if (window.innerWidth < 900) $('stepDetails').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                    box.appendChild(b);
+                });
+                grp.appendChild(box); wrap.appendChild(grp);
+            });
+            show('stepSlot', true); show('stepDetails', false); show('stepSend', false); update();
+        }
+
+        function valid() {
+            var phone = $('pPhone').value.replace(/\D/g, '');
+            return state.mode && state.date && state.slot !== null && $('pName').value.trim().length > 1 && phone.length >= 10;
+        }
+
+        function update() {
+            var m = state.mode ? C.modes[state.mode] : null;
+            var rows = [
+                ['Type', m ? m.name : '—'],
+                ['Fee', m ? U.rupees(m.fee) : '—'],
+                ['Day', state.date ? fmtDate(state.date) : '—'],
+                ['Time', state.slot !== null ? U.fmtTime(state.slot) + (state.room ? ' · ' + state.room : '') : '—'],
+                ['Where', m ? m.where : '—']
+            ];
+            $('summary').innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+            $('sendBtn').disabled = !valid();
+            $('formError').textContent = '';
+        }
+
+        document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { pickMode(b.getAttribute('data-mode')); }); });
+        ['pName', 'pPhone', 'pAge', 'pVisit', 'pConcern', 'pNotes'].forEach(function (id) { $(id).addEventListener('input', update); $(id).addEventListener('change', update); });
+
+        $('bookForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!valid()) { $('formError').textContent = 'Please choose a slot and enter the patient name and a 10-digit mobile number.'; return; }
+            var m = C.modes[state.mode];
+            var lines = [
+                'Hello Doctor, I would like to book an appointment.',
+                '',
+                '*Type:* ' + m.name + ' (' + U.rupees(m.fee) + ')',
+                '*Day:* ' + fmtDate(state.date),
+                '*Time:* ' + U.fmtTime(state.slot) + (state.room ? ' (' + state.room + ')' : ''),
+                '',
+                '*Patient:* ' + $('pName').value.trim() + ($('pAge').value ? ', ' + $('pAge').value + ' yrs' : ''),
+                '*Mobile:* ' + $('pPhone').value.trim(),
+                '*Visit:* ' + $('pVisit').value
+            ];
+            if ($('pConcern').value) lines.push('*Concern:* ' + $('pConcern').value);
+            if ($('pNotes').value.trim()) lines.push('*Notes:* ' + $('pNotes').value.trim());
+            lines.push('', 'Please confirm the slot. Thank you.');
+            window.open(U.waLink(lines.join('\n')), '_blank', 'noopener');
+        });
+
+        var qm = new URLSearchParams(location.search).get('mode');
+        if (qm && C.modes[qm]) pickMode(qm);
+        update();
+    })();
+    </script>
+</body>
+</html>

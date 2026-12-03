@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator (Asian-Indian) &amp; Bariatric Surgery Eligibility | Dr. Shresth Manglik</title>
+    <meta name="description" content="Calculate your BMI with Asian-Indian cut-offs, check central obesity from your waist size, and see whether weight-loss (bariatric) surgery may be worth discussing with a surgeon.">
+    <meta name="theme-color" content="#13365f">
+    <link rel="icon" type="image/png" href="photos/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <style>
+        .bmi-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+        .cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+        .cond-grid label { display: flex; gap: .6rem; align-items: center; border: 1px solid var(--border); border-radius: 12px; padding: .6rem .8rem; font-size: .9rem; font-weight: 600; color: var(--text-dark); cursor: pointer; background: #fff; }
+        .cond-grid label:has(input:checked) { border-color: var(--teal); background: #f3fbfc; }
+        .cond-grid input { accent-color: var(--teal); width: 18px; height: 18px; }
+        .gauge { background: linear-gradient(90deg, #7fc6e0 0 14%, #46b07a 14% 32%, #e7c14b 32% 40%, #ec8d43 40% 60%, #d9534f 60% 100%); }
+        .gauge-labels span { position: absolute; transform: translateX(-50%); }
+        .gauge-labels { position: relative; height: 1.2em; }
+        .kv { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; margin-top: 1.4rem; font-size: .95rem; }
+        .kv dt { color: var(--text); } .kv dd { font-weight: 800; color: var(--text-dark); text-align: right; }
+        @media (max-width: 900px) { .bmi-layout { grid-template-columns: 1fr; } }
+        @media (max-width: 420px) { .cond-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-teal"></div><div class="orb orb-navy"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / <a href="tools.html">Patient Tools</a> / BMI &amp; Bariatric</div>
+            <h1>BMI &amp; <span class="text-gradient">bariatric eligibility</span></h1>
+            <p>Indians develop diabetes and heart risk at a lower BMI than Western populations, so this calculator uses Asian-Indian cut-offs.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:50px">
+        <div class="wrap bmi-layout">
+            <form class="panel" id="bmiForm" onsubmit="return false">
+                <div class="seg" role="group" aria-label="Units"><button type="button" class="on" data-u="metric">cm / kg</button><button type="button" data-u="imperial">ft, in / kg</button></div>
+                <div class="field-row">
+                    <div class="field" id="cmField"><label for="hcm">Height (cm)</label><input id="hcm" type="number" inputmode="decimal" min="100" max="230" placeholder="e.g. 168"></div>
+                    <div class="field" id="ftField" style="display:none"><label for="hft">Height</label>
+                        <div style="display:flex;gap:.5rem"><input id="hft" type="number" inputmode="numeric" min="3" max="7" placeholder="ft"><input id="hin" type="number" inputmode="numeric" min="0" max="11" placeholder="in"></div>
+                    </div>
+                    <div class="field"><label for="wkg">Weight (kg)</label><input id="wkg" type="number" inputmode="decimal" min="25" max="300" placeholder="e.g. 82"></div>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label for="age">Age</label><input id="age" type="number" inputmode="numeric" min="12" max="100" placeholder="Years"></div>
+                    <div class="field"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+                </div>
+                <div class="field"><label for="waist">Waist at belly button (cm) <span style="font-weight:500;color:var(--muted)">optional</span></label><input id="waist" type="number" inputmode="decimal" min="40" max="220" placeholder="e.g. 96"></div>
+                <div class="field"><label>Do you have any of these?</label>
+                    <div class="cond-grid">
+                        <label><input type="checkbox" value="dm"> Type 2 diabetes</label>
+                        <label><input type="checkbox" value="htn"> High blood pressure</label>
+                        <label><input type="checkbox" value="osa"> Sleep apnoea / loud snoring</label>
+                        <label><input type="checkbox" value="nafld"> Fatty liver</label>
+                        <label><input type="checkbox" value="lipid"> High cholesterol</label>
+                        <label><input type="checkbox" value="pcos"> PCOS / infertility</label>
+                        <label><input type="checkbox" value="joint"> Knee / back pain from weight</label>
+                        <label><input type="checkbox" value="gerd"> Acid reflux</label>
+                    </div>
+                </div>
+                <p class="hint"><i class="fas fa-lock"></i> Calculated on your device. Nothing is sent anywhere.</p>
+            </form>
+
+            <div class="panel" id="out" aria-live="polite">
+                <span class="eyebrow">Your BMI</span>
+                <div class="big-number" id="bmiNum">--</div>
+                <div style="font-weight:700;color:var(--text-dark);margin-top:.4rem" id="bmiCat">Enter height and weight</div>
+                <div class="gauge"><div class="gauge-marker" id="marker" style="left:0;opacity:0"></div></div>
+                <div class="gauge-labels"><span style="left:14%">18.5</span><span style="left:32%">23</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:90%">37.5+</span></div>
+                <dl class="kv" id="kv"></dl>
+                <div id="verdict" style="margin-top:1.6rem"></div>
+            </div>
+        </div>
+
+        <div class="wrap narrow" style="margin-top:3.5rem">
+            <div class="section-head reveal" style="margin-bottom:2rem"><span class="eyebrow">Understanding the numbers</span><h2 style="font-size:1.9rem">Asian-Indian BMI categories</h2></div>
+            <div class="reveal" style="overflow-x:auto">
+                <table class="compare">
+                    <thead><tr><th>Category</th><th>Asian-Indian BMI</th><th>Usual (WHO) BMI</th></tr></thead>
+                    <tbody>
+                        <tr><td>Underweight</td><td>below 18.5</td><td>below 18.5</td></tr>
+                        <tr><td>Normal</td><td>18.5 – 22.9</td><td>18.5 – 24.9</td></tr>
+                        <tr><td>Overweight</td><td>23 – 24.9</td><td>25 – 29.9</td></tr>
+                        <tr><td>Obesity</td><td>25 and above</td><td>30 and above</td></tr>
+                        <tr><td>Central obesity (waist)</td><td>Men 90 cm+, women 80 cm+</td><td>Men 102 cm+, women 88 cm+</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="reveal">For Asian patients, international guidelines suggest weight-loss (metabolic and bariatric) surgery should be considered from a BMI of about <b>32.5</b>, and from <b>27.5</b> when type 2 diabetes or other metabolic disease isn't controlled with diet, exercise and medicines. Surgery is one option among several and is decided after a full evaluation.</p>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script>
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var unit = 'metric';
+        document.querySelectorAll('[data-u]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                unit = b.getAttribute('data-u');
+                document.querySelectorAll('[data-u]').forEach(function (x) { x.classList.toggle('on', x === b); });
+                $('cmField').style.display = unit === 'metric' ? '' : 'none';
+                $('ftField').style.display = unit === 'metric' ? 'none' : '';
+                calc();
+            });
+        });
+
+        function heightM() {
+            if (unit === 'metric') return parseFloat($('hcm').value) / 100;
+            var ft = parseFloat($('hft').value) || 0, inch = parseFloat($('hin').value) || 0;
+            return (ft * 12 + inch) * 0.0254;
+        }
+
+        function calc() {
+            var h = heightM(), w = parseFloat($('wkg').value);
+            var age = parseFloat($('age').value), sex = $('sex').value, waist = parseFloat($('waist').value);
+            var conds = Array.prototype.map.call(document.querySelectorAll('.cond-grid input:checked'), function (c) { return c.value; });
+            if (!(h > 1 && h < 2.4 && w > 20 && w < 350)) {
+                $('bmiNum').textContent = '--'; $('bmiCat').textContent = 'Enter height and weight';
+                $('marker').style.opacity = 0; $('kv').innerHTML = ''; $('verdict').innerHTML = ''; return;
+            }
+            var bmi = w / (h * h);
+            var cat = bmi < 18.5 ? ['Underweight', '#3b8fb0'] : bmi < 23 ? ['Normal weight', 'var(--ok)'] : bmi < 25 ? ['Overweight', '#b7791f'] : bmi < 30 ? ['Obesity, class I', '#d86a1f'] : ['Obesity, class II', 'var(--danger)'];
+            $('bmiNum').textContent = bmi.toFixed(1);
+            $('bmiCat').textContent = cat[0]; $('bmiCat').style.color = cat[1];
+            var pos = Math.max(0, Math.min(100, (bmi - 15) / 25 * 100));
+            $('marker').style.opacity = 1; $('marker').style.left = pos + '%';
+
+            var lo = 18.5 * h * h, hi = 22.9 * h * h;
+            var rows = [['Healthy weight for your height', lo.toFixed(0) + ' – ' + hi.toFixed(0) + ' kg']];
+            if (w > hi) rows.push(['To reach BMI 22.9', 'lose ' + (w - hi).toFixed(1) + ' kg']);
+            var central = waist && (sex === 'm' ? waist >= 90 : waist >= 80);
+            if (waist) rows.push(['Waist', waist + ' cm · ' + (central ? 'central obesity' : 'within range')]);
+            $('kv').innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+
+            var metabolic = conds.some(function (c) { return ['dm', 'htn', 'osa', 'nafld', 'lipid'].indexOf(c) > -1; });
+            var v;
+            if (bmi >= 32.5) {
+                v = ['teal', 'fa-user-doctor', 'Bariatric surgery is worth discussing',
+                    'At a BMI of ' + bmi.toFixed(1) + ', guidelines for Asian patients recommend considering metabolic and bariatric surgery' + (conds.length ? ', especially with the conditions you ticked' : '') + '. Surgery such as sleeve gastrectomy or gastric bypass can lead to lasting weight loss and often improves diabetes, blood pressure and sleep apnoea.'];
+            } else if (bmi >= 27.5 && metabolic) {
+                v = ['teal', 'fa-stethoscope', 'Surgery may be an option for you',
+                    'With a BMI of ' + bmi.toFixed(1) + ' and ' + (conds.indexOf('dm') > -1 ? 'type 2 diabetes' : 'metabolic conditions') + ', metabolic surgery may be considered if diet, exercise and medicines haven\'t controlled it. A consultation can weigh up the benefits and risks for you.'];
+            } else if (bmi >= 23) {
+                v = ['amber', 'fa-person-walking', 'Lifestyle and medical treatment first',
+                    'Surgery usually isn\'t the first step at this BMI. A structured plan of diet, activity and, if needed, medicines is recommended. Even a 5–10% weight loss improves blood sugar, blood pressure and fatty liver.'];
+            } else if (bmi >= 18.5) {
+                v = ['green', 'fa-circle-check', 'You are in the healthy range', 'Keep it up with regular activity and a balanced diet.' + (central ? ' Your waist size is above the Asian-Indian cut-off, though, which carries risk even at a normal BMI.' : '')];
+            } else {
+                v = ['amber', 'fa-circle-info', 'Your BMI is below the healthy range', 'Unintended weight loss should be checked by a doctor.'];
+            }
+            var ageNote = age && (age < 18 || age > 65) ? '<p class="hint" style="margin-top:.8rem"><i class="fas fa-circle-info"></i> Below 18 or above 65, weight-loss surgery needs a more individual evaluation.</p>' : '';
+            $('verdict').innerHTML = '<div class="verdict ' + v[0] + '" style="margin-bottom:1rem"><div class="v-ic"><i class="fas ' + v[1] + '"></i></div><div><h3 style="font-size:1.2rem">' + v[2] + '</h3><p>' + v[3] + '</p></div></div>' + ageNote +
+                (bmi >= 27.5 ? '<div class="result-actions"><a href="book.html?mode=online" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Discuss online (₹500)</a><a href="book.html?mode=clinic" class="btn btn-ghost btn-sm">Book OPD visit</a></div>' : '') +
+                '<p class="disclaimer"><i class="fas fa-circle-info"></i> A screening guide only. Eligibility for surgery is decided after a full medical evaluation.</p>';
+        }
+        document.getElementById('bmiForm').addEventListener('input', calc);
+        document.getElementById('bmiForm').addEventListener('change', calc);
+    })();
+    </script>
+</body>
+</html>

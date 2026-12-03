@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hernia Symptom Check: Is it a hernia, and how urgent? | Dr. Shresth Manglik</title>
+    <meta name="description" content="Free 2-minute hernia symptom check. Find out if your bulge looks like a hernia, which type it may be, how soon to see a surgeon, and the emergency warning signs.">
+    <meta name="theme-color" content="#13365f">
+    <link rel="icon" type="image/png" href="photos/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-teal"></div><div class="orb orb-navy"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / <a href="tools.html">Patient Tools</a> / Hernia Check</div>
+            <h1>Hernia <span class="text-gradient">symptom check</span></h1>
+            <p>8 quick questions about your bulge or pain. You'll see what it may be, how soon to see a surgeon, and when to go to emergency.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:50px">
+        <div class="wrap narrow">
+            <div class="note warn reveal" style="margin-top:0"><b><i class="fas fa-triangle-exclamation"></i> Go to emergency now</b> if a bulge has become hard, very painful and won't go back in, especially with vomiting, a swollen belly, or not passing gas or stool.</div>
+            <div class="panel">
+                <div id="quiz"></div>
+                <div class="result" id="result" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script src="assets/quiz.js"></script>
+    <script>
+    (function () {
+        var Q = [
+            { id: 'where', q: 'Where is the bulge or discomfort?', options: [
+                { v: 'groin', label: 'Groin (lower belly, where the thigh meets the body)' },
+                { v: 'navel', label: 'At or around the belly button' },
+                { v: 'scar', label: 'At or near the scar of an old operation' },
+                { v: 'midline', label: 'Gap or ridge down the middle of the tummy (often after pregnancy)' },
+                { v: 'upper', label: 'No bulge, but heartburn / acid reflux / food sticking' },
+                { v: 'none', label: 'No bulge, just groin or belly pain' }
+            ] },
+            { id: 'cough', q: 'Does it get bigger when you cough, strain, lift or stand?', help: 'Hernias typically grow with pressure and shrink when you lie down.', options: [
+                { v: 'yes', label: 'Yes, and it shrinks or disappears when I lie down' },
+                { v: 'some', label: 'Sometimes, I\'m not sure' },
+                { v: 'no', label: 'No, it stays the same' },
+                { v: 'na', label: 'Not applicable, no bulge' }
+            ] },
+            { id: 'reduce', q: 'Can the bulge be pushed back in?', options: [
+                { v: 'easy', label: 'Yes, it goes back easily' },
+                { v: 'hard', label: 'Only with difficulty' },
+                { v: 'stuck', label: 'No, it is stuck out' },
+                { v: 'na', label: 'Haven\'t tried / no bulge' }
+            ] },
+            { id: 'pain', q: 'How much does it hurt right now?', options: [
+                { v: 'none', label: 'No pain, just a lump or heaviness' },
+                { v: 'mild', label: 'Mild ache, worse at the end of the day' },
+                { v: 'moderate', label: 'Moderate, it limits work, exercise or lifting' },
+                { v: 'severe', label: 'Severe or sudden pain' }
+            ] },
+            { id: 'flags', q: 'Do you have any of these right now?', multi: true, options: [
+                { v: 'vomit', label: 'Nausea or vomiting' },
+                { v: 'block', label: 'Can\'t pass gas or stool, or belly is swelling' },
+                { v: 'colour', label: 'Bulge has turned red, purple or dark' },
+                { v: 'fever', label: 'Fever' },
+                { v: 'tender', label: 'Bulge is hard and very tender to touch' },
+                { v: 'none', label: 'None of these', none: true }
+            ] },
+            { id: 'growing', q: 'Over the last few months, the bulge has…', options: [
+                { v: 'bigger', label: 'Got bigger or more frequent' },
+                { v: 'same', label: 'Stayed about the same' },
+                { v: 'new', label: 'It\'s new (under a month)' }
+            ] },
+            { id: 'prior', q: 'Have you had a hernia repaired at this spot before?', options: [
+                { v: 'yes', label: 'Yes' }, { v: 'no', label: 'No' }
+            ] },
+            { id: 'job', q: 'Does your work or routine involve heavy lifting or long hours standing?', options: [
+                { v: 'yes', label: 'Yes' }, { v: 'no', label: 'No' }
+            ] }
+        ];
+
+        var TYPES = {
+            groin: ['Inguinal (groin) hernia', 'The most common type, especially in men. Usually repaired laparoscopically (TEP or TAPP), which also checks the other side.'],
+            navel: ['Umbilical / paraumbilical hernia', 'Common after pregnancy or weight gain. Small ones can be repaired as day-care; larger ones laparoscopically with mesh.'],
+            scar: ['Incisional hernia', 'A weakness in an old surgical scar. Often needs an advanced repair (laparoscopic, eTEP or abdominal wall reconstruction).'],
+            midline: ['Rectus diastasis (with or without a hernia)', 'A gap between the two tummy muscles, common after pregnancy. Can be repaired with minimally invasive techniques when it causes symptoms.'],
+            upper: ['Possible hiatal hernia', 'Part of the stomach slides up into the chest, causing reflux. This needs an evaluation (usually an endoscopy) to plan treatment.'],
+            none: ['Groin or abdominal pain without a bulge', 'This can be a small hidden hernia or something else. An examination, sometimes with ultrasound, will tell.']
+        };
+
+        var resultEl = document.getElementById('result'), quizEl = document.getElementById('quiz');
+        var quiz = Quiz.run({ mount: quizEl, questions: Q, onDone: function (a) {
+            var flags = (a.flags || []).filter(function (f) { return f !== 'none'; });
+            var level, icon, head, body;
+            if (flags.length || a.reduce === 'stuck' && a.pain !== 'none' || a.pain === 'severe') {
+                level = 'red'; icon = 'fa-truck-medical'; head = 'Go to an emergency department now';
+                body = 'Your answers suggest the hernia may be <b>obstructed or strangulated</b> (trapped with its blood supply at risk). This needs urgent surgical assessment today. Do not eat or drink until you are seen, and don\'t try to force the bulge back in.';
+            } else if (a.reduce === 'hard' || a.reduce === 'stuck' || a.pain === 'moderate' || a.growing === 'bigger' || a.prior === 'yes') {
+                level = 'amber'; icon = 'fa-user-doctor'; head = 'See a surgeon soon, within 1–2 weeks';
+                body = 'This looks like a hernia that is ' + (a.reduce === 'hard' || a.reduce === 'stuck' ? 'getting harder to push back' : a.prior === 'yes' ? 'recurring after previous repair' : a.growing === 'bigger' ? 'growing' : 'causing real discomfort') + '. These are signs it should be planned for repair rather than watched. Planned surgery is simpler and safer than emergency surgery.';
+            } else if (a.cough === 'yes' || a.where === 'midline' || a.where === 'upper') {
+                level = 'teal'; icon = 'fa-calendar-check'; head = 'Book a routine consultation';
+                body = 'Your symptoms fit a typical, uncomplicated picture. Hernias don\'t go away on their own and tend to grow, so an examination now helps you plan the right repair at a convenient time.';
+            } else {
+                level = 'green'; icon = 'fa-magnifying-glass'; head = 'Worth getting examined';
+                body = 'Your answers are less typical of a hernia. A short examination, and sometimes an ultrasound, can confirm the cause and put your mind at rest.';
+            }
+            var t = TYPES[a.where] || TYPES.none;
+            var tips = [];
+            if (a.job === 'yes') tips.push('Avoid heavy lifting until you are examined. If you must lift, bend your knees and breathe out as you lift.');
+            if (level !== 'red') tips.push('Treat constipation and a chronic cough; straining makes hernias bigger.');
+            if (level !== 'red') tips.push('A hernia belt may ease symptoms for a while but does not repair the hernia.');
+
+            resultEl.innerHTML =
+                '<div class="verdict ' + level + '"><div class="v-ic"><i class="fas ' + icon + '"></i></div><div><h3>' + head + '</h3><p>' + body + '</p></div></div>' +
+                '<div class="card" style="padding:1.6rem;margin-bottom:1.2rem"><span class="eyebrow">Most likely type</span><h3 style="font-size:1.25rem">' + t[0] + '</h3><p>' + t[1] + '</p>' +
+                '<a href="treatments.html#hernia" class="link-arrow">How hernias are repaired <i class="fas fa-arrow-right"></i></a></div>' +
+                (tips.length ? '<ul class="tick-list">' + tips.map(function (x) { return '<li><i class="fas fa-lightbulb"></i><span>' + x + '</span></li>'; }).join('') + '</ul>' : '') +
+                '<div class="result-actions">' +
+                (level === 'red'
+                    ? '<a href="tel:112" class="btn btn-navy" style="background:var(--danger)"><i class="fas fa-phone"></i> Call 112</a><a href="tel:+918237391620" class="btn btn-ghost"><i class="fas fa-phone-alt"></i> Call Dr. Manglik\'s team</a>'
+                    : '<a href="book.html?mode=clinic" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book OPD visit</a><a href="book.html?mode=online" class="btn btn-ghost"><i class="fas fa-video"></i> Online consult</a>') +
+                '<button type="button" class="btn btn-ghost" id="redo"><i class="fas fa-rotate-left"></i> Start again</button></div>' +
+                '<p class="disclaimer"><i class="fas fa-circle-info"></i> This tool gives general guidance only and is not a diagnosis. If you feel unwell or worried, seek medical care.</p>';
+            quizEl.style.display = 'none'; resultEl.classList.add('show');
+            resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('redo').addEventListener('click', function () { resultEl.classList.remove('show'); quizEl.style.display = ''; quiz.reset(); });
+        } });
+    })();
+    </script>
+</body>
+</html>

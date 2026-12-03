@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgery Recovery Planner: when can I walk, work, drive and lift? | Dr. Shresth Manglik</title>
+    <meta name="description" content="Enter your operation and surgery date to get a dated recovery plan for laparoscopic gallbladder, hernia, appendix, laser piles, fissure, fistula and pilonidal surgery. Includes a pre-surgery checklist and warning signs.">
+    <meta name="theme-color" content="#13365f">
+    <link rel="icon" type="image/png" href="photos/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <style>
+        .planner-top { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 1rem; align-items: end; }
+        .planner-top .field { margin: 0; }
+        .plan-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; margin-top: 2rem; }
+        .plan-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: .6rem; }
+        .day-counter { font-family: var(--head); font-weight: 800; color: var(--navy); background: var(--teal-light); border-radius: 999px; padding: .4rem 1rem; font-size: .92rem; }
+        @media (max-width: 900px) { .planner-top, .plan-grid { grid-template-columns: 1fr; } }
+        @media print { .plan-grid { grid-template-columns: 1fr; } .rec-row { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-teal"></div><div class="orb orb-navy"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / <a href="tools.html">Patient Tools</a> / Recovery Planner</div>
+            <h1>Surgery <span class="text-gradient">recovery planner</span></h1>
+            <p>Pick your operation and date. You'll get a dated plan for eating, walking, work, driving and exercise, a checklist for surgery day, and the signs that mean you should call.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:50px">
+        <div class="wrap">
+            <div class="panel no-print">
+                <div class="planner-top">
+                    <div class="field"><label for="proc">Operation</label>
+                        <select id="proc">
+                            <option value="chole">Laparoscopic gallbladder removal (cholecystectomy)</option>
+                            <option value="hernia">Laparoscopic hernia repair (TEP / TAPP)</option>
+                            <option value="awr">Complex / incisional hernia repair, abdominal wall reconstruction</option>
+                            <option value="appendix">Laparoscopic appendectomy</option>
+                            <option value="piles">Laser treatment for piles</option>
+                            <option value="fissure">Fissure procedure (laser / sphincterotomy)</option>
+                            <option value="fistula">Fistula procedure</option>
+                            <option value="pilonidal">Pilonidal sinus (endoscopic / minimally invasive)</option>
+                        </select>
+                    </div>
+                    <div class="field"><label for="sdate">Surgery date</label><input id="sdate" type="date"></div>
+                    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+                        <button type="button" class="btn btn-ghost btn-sm" id="printBtn"><i class="fas fa-print"></i> Print</button>
+                        <button type="button" class="btn btn-navy btn-sm" id="icsBtn"><i class="fas fa-calendar-plus"></i> Add to calendar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plan-grid">
+                <div class="panel">
+                    <div class="plan-head"><h2 style="font-size:1.45rem" id="planTitle">Your recovery plan</h2><span class="day-counter" id="dayCounter"></span></div>
+                    <p id="planIntro" style="margin-bottom:.6rem"></p>
+                    <div class="rec-timeline" id="timeline"></div>
+                </div>
+                <div style="display:grid;gap:1.6rem">
+                    <div class="panel">
+                        <h3 style="font-size:1.2rem;margin-bottom:.4rem"><i class="fas fa-clipboard-check" style="color:var(--teal)"></i> Before surgery checklist</h3>
+                        <p class="hint" style="margin-bottom:1rem">Ticks are saved on this device.</p>
+                        <ul class="check-list" id="checklist"></ul>
+                    </div>
+                    <div class="panel" style="border-top:6px solid var(--danger)">
+                        <h3 style="font-size:1.2rem;margin-bottom:.8rem;color:var(--danger)"><i class="fas fa-triangle-exclamation"></i> Call the team if you have</h3>
+                        <ul class="tick-list" id="warnings" style="margin:0"></ul>
+                        <div class="result-actions no-print"><a href="tel:+918237391620" class="btn btn-navy btn-sm"><i class="fas fa-phone-alt"></i> +91 82373 91620</a><a href="#" data-wa="Hello Doctor, I had surgery recently and have a question about my recovery." class="btn btn-wa btn-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>
+                    </div>
+                </div>
+            </div>
+            <p class="disclaimer"><i class="fas fa-circle-info"></i> Typical timelines for uncomplicated recovery. Your own surgeon's instructions always come first, and recovery can be slower after emergency or complex surgery.</p>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script>
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        // [day offset, icon, title, text]
+        var PLANS = {
+            chole: { name: 'Laparoscopic gallbladder removal', steps: [
+                [0, 'fa-person-walking', 'Up and walking', 'Walk a little within hours of surgery. Sips of water, then liquids. Shoulder-tip pain from the gas is common and settles in 1–2 days.'],
+                [1, 'fa-house', 'Home', 'Most patients are discharged the next day. Light, low-fat meals in small portions.'],
+                [2, 'fa-shower', 'Shower', 'Shower with waterproof dressings. Pat the wounds dry; no tub baths or swimming yet.'],
+                [5, 'fa-laptop', 'Desk work', 'Return to office or desk work if you feel comfortable, usually between day 5 and 7.'],
+                [7, 'fa-user-doctor', 'Wound review', 'Follow-up visit for wound check and histopathology report.'],
+                [10, 'fa-car', 'Driving', 'Drive when you are off strong painkillers and can brake hard and turn without pain.'],
+                [21, 'fa-utensils', 'Normal diet', 'Most people are back to their usual family diet. Go slow with very oily or spicy food if it upsets you.'],
+                [28, 'fa-dumbbell', 'Gym and heavy lifting', 'Gradually restart heavy lifting, gym and sport between weeks 4 and 6.']
+            ] },
+            hernia: { name: 'Laparoscopic hernia repair', steps: [
+                [0, 'fa-person-walking', 'Up and walking', 'Walk the same day. Mild groin discomfort and some swelling or bruising are normal.'],
+                [1, 'fa-house', 'Home', 'Usually discharged within 24 hours. Keep stools soft and avoid straining.'],
+                [2, 'fa-shower', 'Shower', 'Shower with waterproof dressings. Light housework is fine.'],
+                [5, 'fa-laptop', 'Desk work', 'Back to desk work between day 5 and 7.'],
+                [7, 'fa-user-doctor', 'Follow-up', 'Wound check and review. Ask about your lifting plan for work.'],
+                [10, 'fa-car', 'Driving', 'Drive once you can do an emergency stop without pain.'],
+                [14, 'fa-person-running', 'Longer walks, light exercise', 'Brisk walking and light exercise. Still no heavy lifting.'],
+                [35, 'fa-dumbbell', 'Heavy lifting and gym', 'Heavy lifting, intense gym work and strenuous sport usually after 4–6 weeks.']
+            ] },
+            awr: { name: 'Complex hernia / abdominal wall reconstruction', steps: [
+                [0, 'fa-bed', 'Recovery in hospital', 'Gentle walking with support from day 1. You may have drains and an abdominal binder.'],
+                [4, 'fa-house', 'Home', 'Discharge usually between day 3 and 5, depending on the repair. Wear the binder as advised.'],
+                [7, 'fa-user-doctor', 'Follow-up', 'Wound and drain review.'],
+                [14, 'fa-laptop', 'Desk work', 'Return to desk work around 2–3 weeks.'],
+                [21, 'fa-car', 'Driving', 'Drive once you can brake hard and twist comfortably, often around 3 weeks.'],
+                [42, 'fa-shirt', 'Binder off', 'Most patients stop the binder around 4–6 weeks.'],
+                [70, 'fa-dumbbell', 'Heavy lifting', 'Heavy lifting and core exercise are usually built up from 8–12 weeks.']
+            ] },
+            appendix: { name: 'Laparoscopic appendectomy', steps: [
+                [0, 'fa-person-walking', 'Up and walking', 'Walk within hours. Liquids, then a light diet as your gut wakes up.'],
+                [1, 'fa-house', 'Home', 'Most go home in 1–2 days (longer if the appendix had burst). Complete any antibiotics prescribed.'],
+                [2, 'fa-shower', 'Shower', 'Shower with waterproof dressings.'],
+                [6, 'fa-school', 'School, college or desk work', 'Usually back to desk work or classes within 5–7 days.'],
+                [7, 'fa-user-doctor', 'Follow-up', 'Wound review and histopathology report.'],
+                [10, 'fa-car', 'Driving', 'Drive when off strong painkillers and comfortable braking.'],
+                [28, 'fa-futbol', 'Sport and heavy lifting', 'Sport, gym and heavy lifting from about 4 weeks.']
+            ] },
+            piles: { name: 'Laser treatment for piles', steps: [
+                [0, 'fa-house', 'Home the same day', 'Most laser piles procedures are day-care. Some discomfort and mild spotting are normal.'],
+                [1, 'fa-bath', 'Sitz baths', 'Sit in warm water for 10 minutes, 2–3 times a day and after stools. Start stool softeners and fibre.'],
+                [3, 'fa-laptop', 'Desk work', 'Many people return to desk work in 2–3 days. Use a soft cushion.'],
+                [7, 'fa-user-doctor', 'Follow-up', 'Review visit. Mild bleeding with stools can continue for a week or two.'],
+                [14, 'fa-face-smile', 'Most symptoms settled', 'Pain and swelling have usually settled. Keep up fibre and 2–3 litres of water a day.'],
+                [21, 'fa-dumbbell', 'Gym and cycling', 'Restart gym, cycling and heavy lifting gradually.']
+            ] },
+            fissure: { name: 'Fissure procedure', steps: [
+                [0, 'fa-house', 'Home the same day', 'Usually day-care. The sharp fissure pain often eases quickly.'],
+                [1, 'fa-bath', 'Sitz baths', 'Warm sitz baths 2–3 times a day and after stools. Stool softeners keep stools soft.'],
+                [3, 'fa-laptop', 'Desk work', 'Back to desk work in 2–3 days.'],
+                [7, 'fa-user-doctor', 'Follow-up', 'Review visit.'],
+                [28, 'fa-circle-check', 'Healing', 'Most fissures heal by 3–6 weeks. Keep avoiding constipation; it is the main reason fissures come back.']
+            ] },
+            fistula: { name: 'Fistula procedure', steps: [
+                [0, 'fa-house', 'Home', 'Usually same-day or next-day discharge. Some discharge from the wound is expected.'],
+                [1, 'fa-bath', 'Sitz baths and dressings', 'Warm sitz baths 2–3 times a day and after stools. Change the pad or dressing as shown.'],
+                [4, 'fa-laptop', 'Desk work', 'Desk work usually in 3–5 days, with a pad for discharge.'],
+                [7, 'fa-user-doctor', 'First review', 'Wound check. If you have a seton, the plan for it is discussed.'],
+                [21, 'fa-user-doctor', 'Further review', 'Progress check. Discharge should be steadily reducing.'],
+                [42, 'fa-circle-check', 'Healing', 'Most fistula wounds heal in 4–8 weeks, depending on the type of fistula.']
+            ] },
+            pilonidal: { name: 'Pilonidal sinus treatment', steps: [
+                [0, 'fa-house', 'Home', 'Usually same-day or next-day discharge.'],
+                [2, 'fa-person-walking', 'Walking, short sitting', 'Walk freely. Avoid sitting for long periods directly on the tailbone.'],
+                [3, 'fa-laptop', 'Desk work', 'Desk work with a cushion and regular breaks, usually from day 2–3.'],
+                [7, 'fa-user-doctor', 'Wound review', 'Dressing and wound check.'],
+                [14, 'fa-scissors', 'Hair removal', 'Keep the area hair-free as advised; this reduces recurrence.'],
+                [35, 'fa-circle-check', 'Healing', 'Most minimally invasive wounds heal in 3–6 weeks. Gym and cycling once healed.']
+            ] }
+        };
+        var WARN_COMMON = ['Fever above 101°F (38.3°C) or chills', 'Wound becoming red, hot, swollen, or leaking pus', 'Pain getting worse instead of better', 'Repeated vomiting, or not able to drink', 'Not passing urine for 8 hours or more', 'Calf pain or swelling, chest pain or breathlessness'];
+        var WARN_EXTRA = {
+            chole: ['Yellow eyes or skin, dark urine or pale stools'],
+            hernia: ['A firm, growing swelling in the groin or scrotum'],
+            awr: ['Swollen, tense abdomen or fluid leaking from the wound'],
+            appendix: ['Swollen tummy or not passing gas'],
+            piles: ['Heavy bleeding or passing clots'], fissure: ['Heavy bleeding or passing clots'], fistula: ['Increasing pain and swelling with fever'], pilonidal: ['Heavy bleeding through the dressing']
+        };
+        var CHECK = [
+            'Keep all reports (blood tests, ultrasound / CT, ECG) in one folder',
+            'Get your pre-anaesthesia check-up done',
+            'Tell the doctor about blood thinners, diabetes medicines and any allergies',
+            'Stop blood thinners only if the doctor tells you to, and on the day advised',
+            'Confirm insurance / TPA pre-authorisation and carry the card and ID',
+            'Follow the fasting time given by the hospital (no food or drink after it)',
+            'Shower the night before; remove jewellery, nail polish and make-up',
+            'Pack loose clothes, slip-on footwear, phone charger and medicines',
+            'Arrange someone to take you home; you should not drive that day',
+            'Stock up on fibre, fruits and plenty of fluids for after surgery'
+        ];
+
+        var KEY = 'dsm-preop-checks';
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+        $('checklist').innerHTML = CHECK.map(function (c, i) {
+            return '<li><label><input type="checkbox" data-i="' + i + '"' + (saved[i] ? ' checked' : '') + '><span>' + c + '</span></label></li>';
+        }).join('');
+        $('checklist').addEventListener('change', function (e) {
+            if (!e.target.matches('input')) return;
+            saved[e.target.getAttribute('data-i')] = e.target.checked;
+            try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+        });
+
+        function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+        function fmt(d) { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); }
+        function dayName(d) { return d.toLocaleDateString('en-IN', { weekday: 'short' }); }
+
+        function surgeryDate() {
+            var v = $('sdate').value;
+            if (!v) return null;
+            var p = v.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]);
+        }
+
+        function render() {
+            var key = $('proc').value, plan = PLANS[key], sd = surgeryDate();
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            $('planTitle').textContent = plan.name;
+            var diff = sd ? Math.round((today - sd) / 864e5) : null;
+            $('dayCounter').textContent = sd ? (diff < 0 ? Math.abs(diff) + ' day' + (diff === -1 ? '' : 's') + ' to surgery' : diff === 0 ? 'Surgery day' : 'Day ' + diff + ' after surgery') : '';
+            $('dayCounter').style.display = sd ? '' : 'none';
+            $('planIntro').textContent = sd ? 'Dates are counted from ' + sd.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) + '.' : 'Add your surgery date to see real dates.';
+
+            var current = -1;
+            if (sd && diff >= 0) plan.steps.forEach(function (s, i) { if (s[0] <= diff) current = i; });
+            $('timeline').innerHTML = plan.steps.map(function (s, i) {
+                var d = sd ? addDays(sd, s[0]) : null;
+                var cls = sd ? (i < current ? ' past' : i === current ? ' today' : '') : '';
+                return '<div class="rec-row' + cls + '"><div class="rec-date">' +
+                    (d ? '<b>' + fmt(d) + '</b><small>' + dayName(d) + ' · day ' + s[0] + '</small>' : '<b>Day ' + s[0] + '</b>') +
+                    '</div><div class="rec-line"><span></span></div><div class="rec-body"><h4><i class="fas ' + s[1] + '" style="color:var(--teal)"></i> ' + s[2] +
+                    (i === current ? ' <span class="rec-today-tag">You are here</span>' : '') + '</h4><p>' + s[3] + '</p></div></div>';
+            }).join('');
+
+            $('warnings').innerHTML = (WARN_EXTRA[key] || []).concat(WARN_COMMON).map(function (w) { return '<li><i class="fas fa-circle-exclamation" style="color:var(--danger)"></i><span>' + w + '</span></li>'; }).join('');
+            try { localStorage.setItem('dsm-plan', JSON.stringify({ p: key, d: $('sdate').value })); } catch (e) {}
+        }
+
+        function ics() {
+            var sd = surgeryDate();
+            if (!sd) { $('sdate').focus(); $('sdate').reportValidity && $('sdate').setCustomValidity('Pick your surgery date first'); $('sdate').reportValidity(); $('sdate').setCustomValidity(''); return; }
+            var plan = PLANS[$('proc').value];
+            var pad = function (n) { return String(n).padStart(2, '0'); };
+            var ymd = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); };
+            var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            var esc = function (t) { return t.replace(/[,;\\]/g, '\\$&'); };
+            var ev = plan.steps.map(function (s, i) {
+                var d = addDays(sd, s[0]), e = addDays(d, 1);
+                return ['BEGIN:VEVENT', 'UID:dsm-' + ymd(sd) + '-' + i + '@drshresthmanglik', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + ymd(d), 'DTEND;VALUE=DATE:' + ymd(e),
+                    'SUMMARY:' + esc('Recovery: ' + s[2]), 'DESCRIPTION:' + esc(s[3] + ' (General guide. Follow your surgeon\'s advice.)'), 'END:VEVENT'].join('\r\n');
+            });
+            var body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dr Shresth Manglik//Recovery Planner//EN', 'CALSCALE:GREGORIAN'].concat(ev, ['END:VCALENDAR']).join('\r\n');
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+            a.download = 'recovery-plan.ics'; document.body.appendChild(a); a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        }
+
+        try {
+            var last = JSON.parse(localStorage.getItem('dsm-plan') || 'null');
+            if (last) { if (PLANS[last.p]) $('proc').value = last.p; if (last.d) $('sdate').value = last.d; }
+        } catch (e) {}
+        var qp = new URLSearchParams(location.search).get('p');
+        if (qp && PLANS[qp]) $('proc').value = qp;
+        $('proc').addEventListener('change', render);
+        $('sdate').addEventListener('change', render);
+        $('sdate').addEventListener('input', render);
+        $('printBtn').addEventListener('click', function () { window.print(); });
+        $('icsBtn').addEventListener('click', ics);
+        render();
+    })();
+    </script>
+</body>
+</html>

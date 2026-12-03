@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piles, Fissure or Fistula? Free Symptom Checker | Dr. Shresth Manglik</title>
+    <meta name="description" content="Bleeding, pain, a lump or discharge near the anus? This free 2-minute checker shows whether your symptoms match piles, anal fissure, fistula or abscess, and which warning signs need a colonoscopy.">
+    <meta name="theme-color" content="#13365f">
+    <link rel="icon" type="image/png" href="photos/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-teal"></div><div class="orb orb-navy"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / <a href="tools.html">Patient Tools</a> / Piles, Fissure or Fistula?</div>
+            <h1>Piles, fissure <span class="text-gradient">or fistula?</span></h1>
+            <p>These three are often confused but are treated very differently. Answer 9 private questions to see which one your symptoms match most closely.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:50px">
+        <div class="wrap narrow">
+            <div class="panel">
+                <div id="quiz"></div>
+                <div class="result" id="result" aria-live="polite"></div>
+            </div>
+
+            <div class="grid grid-3" style="margin-top:3rem">
+                <div class="card reveal"><div class="icon-box"><i class="fas fa-droplet"></i></div><h3>Piles</h3><p>Swollen veins at the anus. Typically <b>painless bright red bleeding</b>, sometimes a soft lump that comes out with stool.</p></div>
+                <div class="card reveal d1"><div class="icon-box"><i class="fas fa-bolt"></i></div><h3>Fissure</h3><p>A small tear in the lining. <b>Sharp, cutting pain</b> during and after stool, often with a streak of blood. Linked to hard stools.</p></div>
+                <div class="card reveal d2"><div class="icon-box"><i class="fas fa-route"></i></div><h3>Fistula</h3><p>A tunnel from inside the anus to the skin, usually after an abscess. <b>Pus or blood-stained discharge</b> from an opening near the anus.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script src="assets/quiz.js"></script>
+    <script>
+    (function () {
+        var Q = [
+            { id: 'main', q: 'What is bothering you?', multi: true, options: [
+                { v: 'bleed', label: 'Bleeding' }, { v: 'pain', label: 'Pain' }, { v: 'lump', label: 'A lump or swelling' },
+                { v: 'discharge', label: 'Pus or wet discharge' }, { v: 'itch', label: 'Itching or irritation' }
+            ] },
+            { id: 'pain', q: 'Which best describes the pain?', options: [
+                { v: 'none', label: 'Little or no pain' },
+                { v: 'sharp', label: 'Sharp, cutting or burning pain while passing stool, lasting minutes to hours after' },
+                { v: 'throb', label: 'Constant throbbing pain that has been getting worse over a few days' },
+                { v: 'dull', label: 'Dull ache or heaviness' }
+            ] },
+            { id: 'blood', q: 'What does the bleeding look like?', options: [
+                { v: 'none', label: 'No bleeding' },
+                { v: 'drip', label: 'Bright red drops or splashes in the toilet, without much pain' },
+                { v: 'streak', label: 'A streak of bright red blood on the stool or paper, with pain' },
+                { v: 'dark', label: 'Dark red or maroon, or mixed into the stool' }
+            ] },
+            { id: 'lump', q: 'Is there a lump?', options: [
+                { v: 'none', label: 'No lump' },
+                { v: 'prolapse', label: 'A soft lump that comes out with stool and goes back (or I push it back)' },
+                { v: 'hard', label: 'A hard, very painful lump at the edge of the anus' },
+                { v: 'tag', label: 'A small skin tag, not very painful' },
+                { v: 'swelling', label: 'A red, hot, tender swelling beside the anus' }
+            ] },
+            { id: 'opening', q: 'Is there a small opening in the skin near the anus that leaks pus or blood?', help: 'It may stain your underwear, and keep closing and re-opening.', options: [
+                { v: 'yes', label: 'Yes' }, { v: 'no', label: 'No' }, { v: 'unsure', label: 'Not sure' }
+            ] },
+            { id: 'abscess', q: 'Have you ever had a boil or abscess near the anus that burst or was drained?', options: [
+                { v: 'yes', label: 'Yes' }, { v: 'no', label: 'No' }
+            ] },
+            { id: 'stool', q: 'How are your bowel motions?', options: [
+                { v: 'hard', label: 'Often hard, or I strain a lot' },
+                { v: 'loose', label: 'Often loose or frequent' },
+                { v: 'normal', label: 'Mostly normal' }
+            ] },
+            { id: 'duration', q: 'How long have you had these symptoms?', options: [
+                { v: 'short', label: 'Less than 2 weeks' }, { v: 'mid', label: '2 to 6 weeks' }, { v: 'long', label: 'More than 6 weeks' }, { v: 'recur', label: 'On and off for months or years' }
+            ] },
+            { id: 'flags', q: 'Do any of these apply to you?', multi: true, help: 'These don\'t mean something is seriously wrong, but they change what tests you need.', options: [
+                { v: 'age', label: 'I am over 50' },
+                { v: 'habit', label: 'My bowel habit has changed for more than 3 weeks' },
+                { v: 'weight', label: 'Weight loss I can\'t explain' },
+                { v: 'tired', label: 'Tiredness, breathlessness or I\'ve been told I\'m anaemic' },
+                { v: 'family', label: 'Family history of bowel cancer' },
+                { v: 'fever', label: 'Fever' },
+                { v: 'none', label: 'None of these', none: true }
+            ] }
+        ];
+
+        var resultEl = document.getElementById('result'), quizEl = document.getElementById('quiz');
+        var quiz = Quiz.run({ mount: quizEl, questions: Q, onDone: function (a) {
+            var s = { piles: 0, fissure: 0, fistula: 0, abscess: 0 };
+            var main = a.main || [], flags = (a.flags || []).filter(function (f) { return f !== 'none'; });
+            if (main.indexOf('bleed') > -1) { s.piles += 2; s.fissure += 1; }
+            if (main.indexOf('pain') > -1) { s.fissure += 2; s.abscess += 1; }
+            if (main.indexOf('lump') > -1) { s.piles += 2; }
+            if (main.indexOf('discharge') > -1) { s.fistula += 3; s.abscess += 1; }
+            if (main.indexOf('itch') > -1) { s.piles += 1; s.fistula += 1; }
+            ({ none: function () { s.piles += 2; s.fistula += 1; }, sharp: function () { s.fissure += 5; }, throb: function () { s.abscess += 5; }, dull: function () { s.piles += 2; s.fistula += 1; } })[a.pain]();
+            ({ none: function () { s.fistula += 1; }, drip: function () { s.piles += 4; }, streak: function () { s.fissure += 4; }, dark: function () { s.piles += 1; } })[a.blood]();
+            ({ none: function () {}, prolapse: function () { s.piles += 5; }, hard: function () { s.piles += 3; s.fissure += 1; }, tag: function () { s.fissure += 2; s.piles += 1; }, swelling: function () { s.abscess += 5; } })[a.lump]();
+            if (a.opening === 'yes') s.fistula += 6; else if (a.opening === 'unsure') s.fistula += 1;
+            if (a.abscess === 'yes') s.fistula += 4;
+            if (a.stool === 'hard') { s.fissure += 2; s.piles += 2; } else if (a.stool === 'loose') { s.fistula += 1; s.fissure += 1; }
+            if (flags.indexOf('fever') > -1) s.abscess += 3;
+
+            var NAMES = { piles: 'Piles (haemorrhoids)', fissure: 'Anal fissure', fistula: 'Fistula-in-ano', abscess: 'Perianal abscess' };
+            var total = s.piles + s.fissure + s.fistula + s.abscess || 1;
+            var order = Object.keys(s).sort(function (x, y) { return s[y] - s[x]; });
+            var top = order[0];
+            var cancerFlags = flags.filter(function (f) { return ['age', 'habit', 'weight', 'tired', 'family'].indexOf(f) > -1; });
+            var darkBlood = a.blood === 'dark';
+
+            var INFO = {
+                piles: ['Piles often settle with fibre, fluids, not straining and short-term medicines. Persistent, bleeding or prolapsing piles can be treated with laser or other procedures, usually as day-care.', 'teal', 'fa-droplet'],
+                fissure: [(a.duration === 'long' || a.duration === 'recur' ? 'Symptoms beyond 6 weeks suggest a <b>chronic fissure</b>, which often needs a procedure if creams haven\'t worked. ' : 'Most new fissures heal in 4–6 weeks with stool softeners, fibre, warm sitz baths and prescribed ointments. ') + 'Avoid straining and keep stools soft.', 'teal', 'fa-bolt'],
+                fistula: ['A fistula does not heal with medicines; it needs a procedure. Options include laser and video-assisted techniques that protect the sphincter muscle. An MRI is sometimes needed to map the tract.', 'amber', 'fa-route'],
+                abscess: ['An abscess is a collection of pus that usually needs <b>drainage within a day or two</b>. Antibiotics alone rarely cure it. Please be seen soon, especially if you have fever.', 'red', 'fa-fire']
+            };
+            var info = INFO[top];
+            var level = info[1];
+            var headline = top === 'abscess' ? 'This sounds like a perianal abscess: please be seen within 24–48 hours' :
+                'Your symptoms most closely match: ' + NAMES[top];
+
+            var bars = order.map(function (k) {
+                var pct = Math.round(s[k] / total * 100);
+                return '<div class="prob-bar"><div class="pb-top"><span>' + NAMES[k] + '</span><span>' + pct + '%</span></div><div class="pb-track"><div class="pb-fill" data-w="' + pct + '"></div></div></div>';
+            }).join('');
+
+            var flagBox = '';
+            var bleeding = main.indexOf('bleed') > -1 || a.blood !== 'none';
+            var strongFlags = cancerFlags.filter(function (f) { return f === 'habit' || f === 'weight' || f === 'tired'; });
+            if ((bleeding && (cancerFlags.length || darkBlood)) || strongFlags.length) {
+                var reasons = [];
+                if (darkBlood) reasons.push('the blood is dark or mixed with stool');
+                if (cancerFlags.length) reasons.push('you ticked ' + cancerFlags.length + ' risk factor' + (cancerFlags.length > 1 ? 's' : ''));
+                flagBox = '<div class="verdict amber"><div class="v-ic"><i class="fas fa-microscope"></i></div><div><h3>' + (bleeding ? 'Bleeding should be checked properly' : 'Worth a proper bowel check') + '</h3><p>Because ' +
+                    reasons.join(' and ') + ', don\'t assume it is "just piles". The doctor may advise a colonoscopy to rule out other bowel conditions. This is a precaution, not a diagnosis.</p></div></div>';
+            }
+
+            resultEl.innerHTML =
+                '<div class="verdict ' + level + '"><div class="v-ic"><i class="fas ' + info[2] + '"></i></div><div><h3>' + headline + '</h3><p>' + info[0] + '</p></div></div>' +
+                '<h3 style="font-size:1.1rem;margin-top:1.4rem">How your answers match each condition</h3>' +
+                '<div class="prob-bars">' + bars + '</div>' + flagBox +
+                '<p style="margin-top:.4rem">Many people have more than one of these at the same time. A short examination is the only way to be sure, and it doesn\'t have to be uncomfortable.</p>' +
+                '<div class="result-actions">' +
+                '<a href="book.html?mode=clinic" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book OPD visit</a>' +
+                '<a href="treatments.html#proctology" class="btn btn-ghost">Treatment options</a>' +
+                '<button type="button" class="btn btn-ghost" id="redo"><i class="fas fa-rotate-left"></i> Start again</button></div>' +
+                '<p class="disclaimer"><i class="fas fa-circle-info"></i> General guidance only, not a diagnosis. Heavy bleeding, dizziness or fainting needs emergency care.</p>';
+            quizEl.style.display = 'none'; resultEl.classList.add('show');
+            requestAnimationFrame(function () { setTimeout(function () { resultEl.querySelectorAll('.pb-fill').forEach(function (f) { f.style.width = f.getAttribute('data-w') + '%'; }); }, 60); });
+            resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('redo').addEventListener('click', function () { resultEl.classList.remove('show'); quizEl.style.display = ''; quiz.reset(); });
+        } });
+    })();
+    </script>
+</body>
+</html>

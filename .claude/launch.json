@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "drshresthmanglik",
+      "name": "opd",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["-m", "http.server", "8091", "--directory", "DrShresthManglik"],
+      "runtimeArgs": ["-m", "http.server", "8091"],
       "port": 8091
     }
   ]

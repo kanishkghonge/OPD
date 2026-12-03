@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found | MedCortico OPD</title>
+    <meta name="robots" content="noindex">
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f6f9fb; color: #4a5b6e; min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 2rem; text-align: center; }
+        h1 { color: #0d1e33; font-size: 2rem; margin-bottom: .5rem; }
+        a { display: inline-block; margin-top: 1.4rem; background: #127184; color: #fff; padding: .8rem 1.6rem; border-radius: 999px; text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Page not found</h1>
+        <p>The page you were looking for doesn't exist or has moved.</p>
+        <a id="home" href="/">Go to the home page</a>
+    </div>
+    <script>
+        // Send visitors back to the site they were on (first folder of the URL), if it exists
+        var seg = location.pathname.split('/').filter(Boolean)[0];
+        var sites = ['drshresthmanglik', 'evidencehealthcareclinic', 'cherishclinics', 'childbonedoc'];
+        if (seg && sites.indexOf(seg.toLowerCase()) > -1) document.getElementById('home').href = '/' + seg.toLowerCase() + '/';
+    </script>
+</body>
+</html>

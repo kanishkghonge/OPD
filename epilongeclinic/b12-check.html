@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do I Need B12 Injections? 60-sec Check | Epilonge Clinic</title>
+    <meta name="description" content="Tired, tingling feet, vegetarian or on metformin? A 60-second check of your vitamin B12 risk, and when tablets or injections usually fit. Free and private.">
+    <link rel="canonical" href="https://opd.medcortico.com/epilongeclinic/b12-check.html">
+    <meta name="theme-color" content="#1f4d3a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Epilonge Clinic">
+    <meta property="og:title" content="Do I need B12 injections? Take the 60-second check">
+    <meta property="og:description" content="Vegetarian, tired or tingling feet? See how likely a B12 gap is and whether a test, tablets or injections fit.">
+    <meta property="og:url" content="https://opd.medcortico.com/epilongeclinic/b12-check.html">
+    <meta property="og:image" content="https://opd.medcortico.com/epilongeclinic/photos/og-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="photos/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://opd.medcortico.com/epilongeclinic/"},
+      {"@type":"ListItem","position":2,"name":"Health tools","item":"https://opd.medcortico.com/epilongeclinic/tools.html"},
+      {"@type":"ListItem","position":3,"name":"Do I need B12 injections?","item":"https://opd.medcortico.com/epilongeclinic/b12-check.html"}]}
+    </script>
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-green"></div><div class="orb orb-sand"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / <a href="tools.html">Health tools</a> / B12 check</div>
+            <h1>Do I need <span class="text-gradient">B12 injections?</span></h1>
+            <p>Eight quick questions about your diet, medicines and symptoms. See how likely a vitamin B12 gap is, and whether a test, tablets or injections usually fit.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:50px">
+        <div class="wrap narrow">
+            <div class="panel">
+                <div id="quiz"></div>
+                <div class="result" id="result" aria-live="polite"></div>
+            </div>
+
+            <div class="note warn" style="margin-top:2rem"><strong>Not a B12 problem: get emergency help now</strong> if there is sudden weakness or numbness on one side, slurred speech, chest pain, fainting or severe breathlessness. Call 108 or go to the nearest emergency department.</div>
+
+            <div class="card" style="margin-top:2rem">
+                <h2 style="font-size:1.35rem;margin-bottom:.8rem">Injections or tablets: how doctors usually decide</h2>
+                <div class="grid grid-2" style="gap:1.4rem">
+                    <div>
+                        <h3 style="font-size:1.05rem;margin-bottom:.5rem"><i data-i="syringe" style="color:var(--green)"></i> Injections are usually for</h3>
+                        <ul class="tick-list" style="margin:.6rem 0 0">
+                            <li><i data-i="check"></i> Pernicious anaemia (the body can't absorb B12 from food)</li>
+                            <li><i data-i="check"></i> After stomach or weight-loss surgery</li>
+                            <li><i data-i="check"></i> Severe deficiency, especially with nerve symptoms</li>
+                            <li><i data-i="check"></i> Bowel disease that affects absorption</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="font-size:1.05rem;margin-bottom:.5rem"><i data-i="leaf" style="color:var(--green)"></i> Tablets often work for</h3>
+                        <ul class="tick-list" style="margin:.6rem 0 0">
+                            <li><i data-i="check"></i> Low B12 from a vegetarian diet</li>
+                            <li><i data-i="check"></i> Mild deficiency without nerve symptoms</li>
+                            <li><i data-i="check"></i> Many people on long-term metformin or acidity tablets</li>
+                            <li><i data-i="check"></i> Keeping levels up after injections</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top:1.2rem">Get the blood test before starting injections: B12 shots raise the level for weeks and make the test hard to read afterwards.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script src="assets/quiz.js"></script>
+    <script>
+    (function () {
+        var U = window.SiteUtil, DOC = window.CLINIC.doctors[0];
+        var questions = [
+            { id: 'diet', q: 'What best describes your diet?', options: [
+                { v: 'vegdairy', label: 'Vegetarian, with milk, curd or paneer most days' },
+                { v: 'veglow', label: 'Vegetarian with little dairy, vegan or Jain' },
+                { v: 'egg', label: 'Vegetarian plus eggs' },
+                { v: 'nonveg', label: 'I eat meat, fish or eggs regularly' }] },
+            { id: 'age', q: 'How old are you?', options: [
+                { v: 'u40', label: 'Under 40' }, { v: '40', label: '40 to 59' }, { v: '60', label: '60 or older' }] },
+            { id: 'meds', q: 'Do you take any of these regularly?', multi: true, help: 'Both can lower B12 absorption over months to years.', options: [
+                { v: 'metformin', label: 'Metformin (for sugar or PCOS) for more than a few months' },
+                { v: 'ppi', label: 'Acidity tablets most days for months', sub: 'e.g. pantoprazole, omeprazole, rabeprazole' },
+                { v: 'none', label: 'Neither of these', none: true }] },
+            { id: 'cond', q: 'Do any of these apply to you?', multi: true, options: [
+                { v: 'surgery', label: 'Stomach or weight-loss surgery in the past' },
+                { v: 'bowel', label: 'Coeliac disease, Crohn’s or a long-term bowel problem' },
+                { v: 'auto', label: 'Thyroid or another autoimmune condition' },
+                { v: 'preg', label: 'Pregnant or breastfeeding' },
+                { v: 'alcohol', label: 'Drink alcohol most days' },
+                { v: 'none', label: 'None of these', none: true }] },
+            { id: 'gen', q: 'Do you have any of these symptoms?', multi: true, options: [
+                { v: 'tired', label: 'Tired or low on energy most days' },
+                { v: 'pale', label: 'Pale, or breathless on light effort' },
+                { v: 'tongue', label: 'Sore, red or smooth tongue, or mouth ulcers' },
+                { v: 'mood', label: 'Low mood or irritability' },
+                { v: 'none', label: 'None of these', none: true }] },
+            { id: 'nerve', q: 'And any of these?', multi: true, help: 'These are nerve symptoms. They matter most.', options: [
+                { v: 'tingle', label: 'Pins and needles or numbness in hands or feet' },
+                { v: 'balance', label: 'Unsteady walking, worse in the dark' },
+                { v: 'memory', label: 'New memory or concentration problems' },
+                { v: 'none', label: 'None of these', none: true }] },
+            { id: 'test', q: 'Have you had a B12 blood test in the last 6 months?', help: 'Check the report for "Vitamin B12" in pg/mL. Labs differ slightly; these are the usual cut-offs.', options: [
+                { v: 'low', label: 'Yes, it was below 200 pg/mL (low)' },
+                { v: 'border', label: 'Yes, 200 to 300 pg/mL (borderline)' },
+                { v: 'normal', label: 'Yes, above 300 pg/mL' },
+                { v: 'no', label: 'No, or I don’t know the result' }] },
+            { id: 'shots', q: 'Have you already had B12 injections recently?', options: [
+                { v: 'yes', label: 'Yes, in the last 3 months' },
+                { v: 'no', label: 'No' }] }
+        ];
+
+        function has(a, v) { return (a || []).indexOf(v) > -1; }
+        function count(a) { return (a || []).filter(function (x) { return x !== 'none'; }).length; }
+
+        function assess(a) {
+            var risk = { vegdairy: 2, veglow: 3, egg: 1, nonveg: 0 }[a.diet] + { u40: 0, '40': 1, '60': 2 }[a.age];
+            var reasons = [];
+            if (a.diet === 'vegdairy' || a.diet === 'veglow') reasons.push('a vegetarian diet (B12 comes almost only from animal foods)');
+            if (a.age === '60') reasons.push('age over 60 (stomach acid and absorption fall with age)');
+            if (has(a.meds, 'metformin')) { risk += 2; reasons.push('long-term metformin'); }
+            if (has(a.meds, 'ppi')) { risk += 2; reasons.push('regular acidity tablets'); }
+            if (has(a.cond, 'surgery')) { risk += 3; reasons.push('past stomach or weight-loss surgery'); }
+            if (has(a.cond, 'bowel')) { risk += 2; reasons.push('a bowel condition that can affect absorption'); }
+            if (has(a.cond, 'auto')) { risk += 1; reasons.push('an autoimmune condition (linked with pernicious anaemia)'); }
+            if (has(a.cond, 'preg')) { risk += 1; reasons.push('pregnancy or breastfeeding (higher needs)'); }
+            if (has(a.cond, 'alcohol')) { risk += 1; reasons.push('regular alcohol'); }
+            var absorb = has(a.cond, 'surgery') || has(a.cond, 'bowel');
+            var gen = count(a.gen), nerve = count(a.nerve);
+            var r;
+
+            if (a.test === 'low') {
+                if (nerve || absorb) r = { band: 'injection-likely', cls: 'red', icon: 'syringe', title: 'Injections are often used in your situation',
+                    text: 'A low B12 level together with ' + (nerve ? 'nerve symptoms' : 'a stomach or bowel reason for poor absorption') + ' is where doctors most often start with injections, then move to maintenance doses. Please don’t put this off: nerve damage from B12 deficiency can become permanent if it goes untreated too long.' };
+                else r = { band: 'treat-oral', cls: 'amber', icon: 'leaf', title: 'Treatment needed, and tablets may be enough',
+                    text: 'A low B12 without nerve symptoms or absorption problems often responds well to high-dose B12 tablets. The doctor will choose the dose and recheck your level in a couple of months. Injections stay an option if the level doesn’t rise or you need quicker correction.' };
+            } else if (a.test === 'border') {
+                r = { band: 'borderline', cls: 'amber', icon: 'search', title: 'Borderline: worth a closer look',
+                    text: 'Levels between 200 and 300 pg/mL are a grey zone. ' + (gen || nerve ? 'With your symptoms, ' : '') + 'a doctor may add a blood count or a homocysteine test to see whether your body is actually short of B12, and often suggests tablets plus diet changes rather than injections.' };
+            } else if (a.test === 'normal') {
+                if (gen || nerve) r = { band: 'look-elsewhere', cls: 'info', icon: 'search', title: 'B12 is unlikely to be the cause',
+                    text: 'With a normal B12 level, injections won’t help your symptoms. Tiredness, tingling or low mood have many other causes worth checking: thyroid, anaemia, blood sugar, vitamin D, sleep and stress among them.' };
+                else r = { band: 'normal', cls: 'green', icon: 'check', title: 'No B12 injections needed',
+                    text: 'Your level is normal and you have no symptoms that point to a deficiency. Keep B12 foods in your diet' + (risk >= 2 ? ' and recheck every year or two, given your risk factors.' : '.') };
+            } else {
+                if (nerve && risk >= 2) r = { band: 'test-soon', cls: 'red', icon: 'alert', title: 'Get tested soon',
+                    text: 'Your answers fit B12 deficiency affecting the nerves. Ask for a vitamin B12 level and a complete blood count this week. Get the test done before any injection, because a shot makes the result hard to read for weeks.' };
+                else if (risk >= 3 || (risk >= 2 && (gen || nerve))) r = { band: 'test', cls: 'amber', icon: 'flask', title: 'A B12 test makes sense',
+                    text: 'You have ' + (gen || nerve ? 'symptoms and ' : '') + 'risk factors for low B12. A simple blood test tells you where you stand. Most people with diet-related low B12 do well on tablets; injections are kept for specific situations.' };
+                else if (risk >= 2) r = { band: 'routine-test', cls: 'info', icon: 'flask', title: 'Consider a routine B12 test',
+                    text: 'No symptoms now, but your risk factors make a B12 test every year or two sensible, especially if you are vegetarian or take metformin.' };
+                else r = { band: 'low', cls: 'green', icon: 'check', title: 'Low chance of B12 deficiency',
+                    text: 'Nothing in your answers points strongly to low B12. Injections are very unlikely to be needed. If new tiredness or tingling starts, a blood test is the way to check.' };
+            }
+            if (a.shots === 'yes' && a.test === 'no') r.text += ' Since you had injections recently, tell the doctor before testing: the result may look falsely normal.';
+            r.reasons = reasons;
+            return r;
+        }
+
+        function show(a) {
+            var r = assess(a);
+            var reason = 'B12 check: ' + r.title;
+            var html =
+                '<div class="verdict ' + r.cls + '"><div class="v-ic">' + U.icon(r.icon) + '</div><div><h3>' + r.title + '</h3><p>' + r.text + '</p></div></div>' +
+                (r.reasons.length ? '<h3 style="font-size:1.1rem;margin-bottom:.6rem">What raised your risk</h3><ul class="tick-list" style="margin:0 0 1.4rem">' +
+                    r.reasons.map(function (x) { return '<li>' + U.icon('info') + ' ' + x.charAt(0).toUpperCase() + x.slice(1) + '</li>'; }).join('') + '</ul>' : '') +
+                '<div class="note">' + U.icon('leaf') + ' <strong>Vegetarian sources of B12:</strong> milk, curd, buttermilk, paneer and cheese, eggs if you eat them, and B12-fortified foods. Plant foods alone don’t reliably provide it.</div>' +
+                '<div class="result-actions">' +
+                '<a class="btn btn-primary" href="book.html?reason=' + encodeURIComponent(reason) + '" data-track="book_click">' + U.icon('calendar-check') + ' Consult ' + DOC.name + '</a>' +
+                '<button type="button" class="btn btn-ghost" id="retake">' + U.icon('refresh') + ' Retake</button></div>' +
+                '<a class="quiet-link" href="https://www.google.com/search?q=general+physician+near+me" target="_blank" rel="noopener">or look for other general physicians near you</a>' +
+                '<p class="disclaimer">' + U.icon('info') + ' This check is for information only and is not a diagnosis. Only a blood test and a doctor’s assessment can confirm B12 deficiency or decide on treatment. Don’t start or stop injections on your own.</p>';
+            var res = document.getElementById('result');
+            res.innerHTML = html; res.classList.add('show');
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('retake').addEventListener('click', function () {
+                res.classList.remove('show'); document.getElementById('quiz').style.display = ''; quiz.reset();
+            });
+            res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            U.track('tool_complete', { tool: 'b12-check', result: r.band });
+        }
+
+        var quiz = Quiz.run({ mount: document.getElementById('quiz'), tool: 'b12-check', questions: questions, onDone: show });
+    })();
+    </script>
+</body>
+</html>

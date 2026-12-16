@@ -20,7 +20,7 @@
     <script>
         // Send visitors back to the site they were on (first folder of the URL), if it exists
         var seg = location.pathname.split('/').filter(Boolean)[0];
-        var sites = ['drshresthmanglik', 'evidencehealthcareclinic', 'cherishclinics', 'childbonedoc'];
+        var sites = ['epilongeclinic', 'drshresthmanglik', 'evidencehealthcareclinic', 'cherishclinics', 'childbonedoc'];
         if (seg && sites.indexOf(seg.toLowerCase()) > -1) document.getElementById('home').href = '/' + seg.toLowerCase() + '/';
     </script>
 </body>

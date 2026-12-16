@@ -10,7 +10,8 @@ The checklist for one-shotting a new client site. CLAUDE.md has the hosting rule
 2. Read the client intake form (source of truth) and the client's existing site, if any.
 3. Look up the doctor's Google Business Profile for reviews, hours and address (see §6).
 4. Send the user **one** confirmation message, then build everything in one go. It covers:
-   - **Tools to build:** propose 2–4 specialty tools, each with a one-line "reel hook" (§4). Always ask; never pick silently.
+   - **Build level** (always ask): **3** = go all out; **2** = fine, reuse existing tools and pages freely; **1** = absolute bare minimum (home, about, book, one reused tool). For now these are demos to mass-produce: skip `sitemap.xml`, `robots.txt`, `GOOGLE-BUSINESS-PROFILE.md`, `LAUNCH-KIT.md` and per-tool OG images unless the user asks.
+   - **Tools to build:** propose 2–4 specialty tools, each with a one-line "reel hook" (§4). Check `TOOLS.md` first and reuse a tool when the specialty repeats; add any new tool to `TOOLS.md`. Always ask; never pick silently.
    - **Blog topics:** the 2 starter articles.
    - **Booking finish:** mock payment screen or WhatsApp handoff (§3). Ask every time.
    - **Palette + fonts** chosen for the specialty.

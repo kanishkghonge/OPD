@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Score, 4 Questions | Epilonge Clinic, Surat</title>
+    <meta name="description" content="Are you quietly heading towards diabetes? Take the Indian Diabetes Risk Score: age, waist, activity and family history. Free, private, 60 seconds.">
+    <link rel="canonical" href="https://opd.medcortico.com/epilongeclinic/diabetes-risk.html">
+    <meta name="theme-color" content="#1f4d3a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Epilonge Clinic">
+    <meta property="og:title" content="Are you quietly heading towards diabetes? 60-second score">
+    <meta property="og:description" content="Four questions from the Indian Diabetes Risk Score. Find out if you should get your sugar tested.">
+    <meta property="og:url" content="https://opd.medcortico.com/epilongeclinic/diabetes-risk.html">
+    <meta property="og:image" content="https://opd.medcortico.com/epilongeclinic/photos/og-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="photos/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://opd.medcortico.com/epilongeclinic/"},
+      {"@type":"ListItem","position":2,"name":"Health tools","item":"https://opd.medcortico.com/epilongeclinic/tools.html"},
+      {"@type":"ListItem","position":3,"name":"Diabetes Risk Score","item":"https://opd.medcortico.com/epilongeclinic/diabetes-risk.html"}]}
+    </script>
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-green"></div><div class="orb orb-sand"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / <a href="tools.html">Health tools</a> / Diabetes risk</div>
+            <h1>Diabetes <span class="text-gradient">Risk Score</span></h1>
+            <p>Four questions from the Indian Diabetes Risk Score (IDRS), a simple screening score developed for Indian adults. No blood test needed.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:50px">
+        <div class="wrap narrow">
+            <div class="panel">
+                <div id="quiz"></div>
+                <div class="result" id="result" aria-live="polite"></div>
+            </div>
+
+            <div class="note warn" style="margin-top:2rem"><strong>See a doctor today</strong> if you have extreme thirst, passing urine very often, unexplained weight loss, blurred vision or wounds that won’t heal. If there is vomiting, drowsiness, confusion or fast breathing, go to the emergency department now.</div>
+
+            <div class="card" style="margin-top:2rem">
+                <h2 style="font-size:1.35rem;margin-bottom:.8rem">About this score</h2>
+                <p>The Indian Diabetes Risk Score was developed by the Madras Diabetes Research Foundation (Mohan V et al., <em>J Assoc Physicians India</em>, 2005) to find people who should be tested for type 2 diabetes. It uses age, waist size, physical activity and family history, because these are strong predictors in Indian adults.</p>
+                <p style="margin-top:.8rem">It tells you how likely you are to have or develop diabetes, not whether you have it. Only a blood test (fasting glucose, HbA1c or a glucose tolerance test) can confirm that.</p>
+                <p style="margin-top:.8rem"><a class="link-arrow" href="blog-prediabetes.html">Read: Prediabetes, what it means and what you can do <i data-i="arrow-right"></i></a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script src="assets/quiz.js"></script>
+    <script>
+    (function () {
+        var U = window.SiteUtil, DOC = window.CLINIC.doctors[0];
+        /* IDRS points (Mohan et al. 2005). Total 0–100: <30 low, 30–50 moderate, >=60 high. */
+        var questions = [
+            { id: 'age', q: 'How old are you?', options: [
+                { v: 0, label: 'Under 35' }, { v: 20, label: '35 to 49' }, { v: 30, label: '50 or older' }] },
+            { id: 'waist', q: 'What is your waist size?', help: 'Measure around your belly at the level of your navel, breathing out normally. 1 inch = 2.54 cm.', options: [
+                { v: 0, label: 'Women: under 80 cm · Men: under 90 cm', sub: 'about under 31.5 in / 35.5 in' },
+                { v: 10, label: 'Women: 80–89 cm · Men: 90–99 cm', sub: 'about 31.5–35 in / 35.5–39 in' },
+                { v: 20, label: 'Women: 90 cm or more · Men: 100 cm or more', sub: 'about 35.5 in+ / 39.5 in+' }] },
+            { id: 'act', q: 'How physically active are you?', options: [
+                { v: 0, label: 'Vigorous: regular exercise or heavy physical work' },
+                { v: 10, label: 'Moderate: regular exercise or moderately active work at home or job' },
+                { v: 20, label: 'Mild: some light exercise or light activity at home or work' },
+                { v: 30, label: 'None: no exercise and a mostly sitting routine' }] },
+            { id: 'fam', q: 'Do your parents have diabetes?', options: [
+                { v: 0, label: 'Neither parent' }, { v: 10, label: 'One parent' }, { v: 20, label: 'Both parents' }] }
+        ];
+        var LABELS = { age: 'Age', waist: 'Waist size', act: 'Physical activity', fam: 'Family history' };
+
+        function show(a) {
+            var score = a.age + a.waist + a.act + a.fam, r;
+            if (score >= 60) r = { band: 'high', cls: 'red', icon: 'alert', title: 'High risk', idx: 2,
+                text: 'A score of 60 or more means a high chance that you already have diabetes or prediabetes, or will develop it. Get a fasting blood sugar and HbA1c done soon and go over the result with a doctor.' };
+            else if (score >= 30) r = { band: 'moderate', cls: 'amber', icon: 'flask', title: 'Moderate risk', idx: 1,
+                text: 'A score of 30 to 50 means a real chance of prediabetes or diabetes. A fasting blood sugar and HbA1c will tell you where you stand. Changes to waist size and activity now can lower your risk a lot.' };
+            else r = { band: 'low', cls: 'green', icon: 'check', title: 'Low risk', idx: 0,
+                text: 'Under 30 is low risk on this score. Keep active and keep your waist in check. Adults in India are usually advised to get a sugar test from age 30, or earlier if they are overweight or have a family history.' };
+
+            var tips = [];
+            if (a.waist > 0) tips.push('Your waist size added ' + a.waist + ' points. Losing even 5–7% of body weight lowers diabetes risk, mostly by shrinking belly fat.');
+            if (a.act >= 20) tips.push('Activity added ' + a.act + ' points. Working up to 150 minutes a week of brisk walking is one of the most effective ways to lower your risk.');
+            if (a.fam > 0) tips.push('Family history can’t be changed, which makes regular testing more important for you.');
+
+            var reason = 'Diabetes risk score ' + score + ' (' + r.title.toLowerCase() + ')';
+            var html =
+                '<div class="score-row"><div class="big-number">' + score + '<small> / 100</small></div>' +
+                '<div><h3 style="font-size:1.4rem;color:var(--' + (r.cls === 'red' ? 'danger' : r.cls === 'amber' ? 'amber' : 'ok') + ')">' + r.title + '</h3><p style="font-weight:600">Indian Diabetes Risk Score</p></div></div>' +
+                '<div class="risk-scale" aria-hidden="true"><span class="lo' + (r.idx === 0 ? ' on' : '') + '"></span><span class="mid' + (r.idx === 1 ? ' on' : '') + '"></span><span class="hi' + (r.idx === 2 ? ' on' : '') + '"></span></div>' +
+                '<div class="risk-labels"><span>Low &lt;30</span><span>Moderate 30–50</span><span>High 60+</span></div>' +
+                '<div class="verdict ' + r.cls + '" style="margin-top:1.6rem"><div class="v-ic">' + U.icon(r.icon) + '</div><div><h3>' + r.title + '</h3><p>' + r.text + '</p></div></div>' +
+                '<table class="breakdown"><tbody>' + Object.keys(LABELS).map(function (k) { return '<tr><td>' + LABELS[k] + '</td><td>' + a[k] + '</td></tr>'; }).join('') + '<tr><td><strong>Total</strong></td><td>' + score + '</td></tr></tbody></table>' +
+                (tips.length ? '<h3 style="font-size:1.1rem;margin:1.6rem 0 .6rem">What you can do</h3><ul class="tick-list" style="margin:0">' + tips.map(function (t) { return '<li>' + U.icon('target') + ' ' + t + '</li>'; }).join('') + '</ul>' : '') +
+                '<div class="result-actions">' +
+                '<a class="btn btn-primary" href="book.html?reason=' + encodeURIComponent(reason) + '" data-track="book_click">' + U.icon('calendar-check') + ' Consult ' + DOC.name + '</a>' +
+                '<button type="button" class="btn btn-ghost" id="retake">' + U.icon('refresh') + ' Retake</button></div>' +
+                '<a class="quiet-link" href="https://www.google.com/search?q=general+physician+near+me" target="_blank" rel="noopener">or look for other general physicians near you</a>' +
+                '<p class="disclaimer">' + U.icon('info') + ' This score estimates risk; it is not a diagnosis. Diabetes is diagnosed only with a blood test (fasting glucose, HbA1c or a glucose tolerance test).</p>';
+            var res = document.getElementById('result');
+            res.innerHTML = html; res.classList.add('show');
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('retake').addEventListener('click', function () {
+                res.classList.remove('show'); document.getElementById('quiz').style.display = ''; quiz.reset();
+            });
+            res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            U.track('tool_complete', { tool: 'diabetes-risk', result: r.band, score: score });
+        }
+
+        var quiz = Quiz.run({ mount: document.getElementById('quiz'), tool: 'diabetes-risk', questions: questions, onDone: show });
+    })();
+    </script>
+</body>
+</html>

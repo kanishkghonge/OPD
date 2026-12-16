@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Check-up Planner by Age | Epilonge Clinic, Surat</title>
+    <meta name="description" content="Which health check-up do you actually need at your age? Get a personal list of tests, screenings and vaccines, and how often to repeat them. Free, private.">
+    <link rel="canonical" href="https://opd.medcortico.com/epilongeclinic/checkup-planner.html">
+    <meta name="theme-color" content="#1f4d3a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Epilonge Clinic">
+    <meta property="og:title" content="Which health check-up do you actually need at your age?">
+    <meta property="og:description" content="Answer 4 questions, get your personal list of tests and how often to repeat them. Skip the packages you don't need.">
+    <meta property="og:url" content="https://opd.medcortico.com/epilongeclinic/checkup-planner.html">
+    <meta property="og:image" content="https://opd.medcortico.com/epilongeclinic/photos/og-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="photos/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://opd.medcortico.com/epilongeclinic/"},
+      {"@type":"ListItem","position":2,"name":"Health tools","item":"https://opd.medcortico.com/epilongeclinic/tools.html"},
+      {"@type":"ListItem","position":3,"name":"Check-up Planner","item":"https://opd.medcortico.com/epilongeclinic/checkup-planner.html"}]}
+    </script>
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-green"></div><div class="orb orb-sand"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / <a href="tools.html">Health tools</a> / Check-up planner</div>
+            <h1>Which check-up do you <span class="text-gradient">actually need?</span></h1>
+            <p>Four questions. Get a personal list of tests, screenings and vaccines for your age and risk, and how often to repeat them. No packages, no upselling.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:50px">
+        <div class="wrap narrow">
+            <div class="panel">
+                <div id="quiz"></div>
+                <div class="result" id="result" aria-live="polite"></div>
+            </div>
+            <div class="card no-print" style="margin-top:2rem">
+                <h2 style="font-size:1.35rem;margin-bottom:.8rem">How this plan is put together</h2>
+                <p>The list follows widely used screening guidance for adults (for example the US Preventive Services Task Force, WHO and Indian clinical consensus statements), adjusted for common Indian risks such as early diabetes, anaemia and B12 deficiency. Guidance changes over time and your own history may change what you need, so treat it as a starting point for a conversation with your doctor.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script src="assets/quiz.js"></script>
+    <script>
+    (function () {
+        var U = window.SiteUtil, DOC = window.CLINIC.doctors[0];
+        var questions = [
+            { id: 'age', q: 'How old are you?', options: [
+                { v: 18, label: '18 to 29' }, { v: 30, label: '30 to 39' }, { v: 40, label: '40 to 49' }, { v: 50, label: '50 to 64' }, { v: 65, label: '65 or older' }] },
+            { id: 'sex', q: 'Your sex at birth', help: 'Some screenings (cervix, breast, prostate) depend on this.', options: [
+                { v: 'f', label: 'Female' }, { v: 'm', label: 'Male' }] },
+            { id: 'cond', q: 'Has a doctor told you that you have any of these?', multi: true, options: [
+                { v: 'dm', label: 'Diabetes' }, { v: 'predm', label: 'Prediabetes / borderline sugar' }, { v: 'htn', label: 'High blood pressure' },
+                { v: 'chol', label: 'High cholesterol' }, { v: 'thy', label: 'Thyroid problem' }, { v: 'none', label: 'None of these', none: true }] },
+            { id: 'risk', q: 'Do any of these apply to you?', multi: true, options: [
+                { v: 'famdm', label: 'Parent or sibling with diabetes' },
+                { v: 'famheart', label: 'Parent or sibling with heart attack or stroke before 60' },
+                { v: 'weight', label: 'Overweight, or a large waist' },
+                { v: 'tobacco', label: 'Smoke, chew tobacco or gutka' },
+                { v: 'alcohol', label: 'Drink alcohol most weeks' },
+                { v: 'veg', label: 'Vegetarian diet' },
+                { v: 'metformin', label: 'Take metformin or daily acidity tablets' },
+                { v: 'none', label: 'None of these', none: true }] }
+        ];
+
+        function plan(a) {
+            var age = a.age, f = a.sex === 'f', c = a.cond || [], r = a.risk || [];
+            var has = function (list, v) { return list.indexOf(v) > -1; };
+            var dm = has(c, 'dm'), predm = has(c, 'predm'), htn = has(c, 'htn'), chol = has(c, 'chol'), thy = has(c, 'thy');
+            var heartRisk = dm || htn || chol || has(r, 'tobacco') || has(r, 'famheart');
+            var G = { heart: [], cancer: [], other: [], vacc: [], skip: [] };
+            function add(g, ic, name, why, freq, because) { G[g].push({ ic: ic, name: name, why: why, freq: freq, because: because || '' }); }
+
+            /* Heart & metabolic */
+            add('heart', 'activity', 'Blood pressure', 'High BP has no symptoms until it causes damage.', htn ? 'Every visit + home checks' : 'Every year', htn ? 'you have high BP' : '');
+            add('heart', 'scale', 'Weight, BMI and waist', 'For Indian adults, a waist over 90 cm (men) or 80 cm (women) raises metabolic risk.', 'Every year');
+            if (dm) add('heart', 'drop', 'HbA1c', 'Shows your average sugar over 3 months.', 'Every 3–6 months', 'you have diabetes');
+            else if (predm) add('heart', 'drop', 'Fasting sugar + HbA1c', 'To catch the move from prediabetes to diabetes early.', 'Every year', 'you have prediabetes');
+            else if (age >= 30 || has(r, 'famdm') || has(r, 'weight') || htn) {
+                var sugarRisk = has(r, 'famdm') || has(r, 'weight') || htn;
+                add('heart', 'drop', 'Fasting sugar + HbA1c', 'Type 2 diabetes starts early in India and is silent for years.', sugarRisk ? 'Every year' : 'Every 3 years', sugarRisk ? (has(r, 'famdm') ? 'family history of diabetes' : has(r, 'weight') ? 'weight / waist' : 'high BP') : '');
+            } else add('heart', 'drop', 'Fasting sugar', 'A baseline before 30 is reasonable; testing becomes regular from 30.', 'Once before 30');
+            if (chol) add('heart', 'heart', 'Lipid profile', 'To check your cholesterol treatment is working.', 'Every 6–12 months', 'high cholesterol');
+            else if (heartRisk || age >= 40) add('heart', 'heart', 'Lipid profile', 'Cholesterol and triglycerides, a key part of heart risk.', 'Every year', heartRisk ? 'heart risk factors' : '');
+            else add('heart', 'heart', 'Lipid profile', 'A baseline in your 20s or 30s; repeat sooner if it’s abnormal.', 'Every 5 years');
+            if (dm || htn) add('heart', 'flask', 'Kidney function + urine albumin', 'Diabetes and BP can quietly damage the kidneys.', 'Every year', dm ? 'diabetes' : 'high BP');
+            if (age >= 40 && heartRisk) add('heart', 'activity', 'ECG', 'A baseline heart tracing; further tests only if advised.', 'Baseline, then as advised', 'age 40+ with heart risk factors');
+            if (dm || has(r, 'weight') || has(r, 'alcohol')) add('heart', 'flask', 'Liver tests (and ultrasound if advised)', 'Fatty liver is common with diabetes, extra weight and alcohol.', 'Every year', dm ? 'diabetes' : has(r, 'weight') ? 'weight / waist' : 'alcohol');
+
+            /* Cancer screening */
+            if (f && age < 65) add('cancer', 'shield', 'Cervical screening', age < 30 ? 'Pap smear from age 25.' : 'Pap smear every 3 years, or an HPV test every 5 years.', age < 30 ? 'From 25, every 3 years' : 'Every 3–5 years');
+            if (f && age >= 40) add('cancer', 'shield', 'Mammogram', age < 50 ? 'Discuss starting from 40; most guidance recommends it from 50 at the latest.' : 'Breast screening up to age 74.', 'Every 1–2 years');
+            if (f) add('cancer', 'heart', 'Breast awareness', 'Know how your breasts normally feel and report any lump or change.', 'Ongoing');
+            if (age >= 50 || age === 40) add('cancer', 'shield', 'Bowel cancer screening', age === 40 ? 'Usually starts at 45: a stool test (FIT) or colonoscopy.' : 'A stool test (FIT) every year, or colonoscopy every 10 years, up to 75.', age === 40 ? 'From 45' : 'Every 1–10 years');
+            if (!f && age === 50) add('cancer', 'info', 'PSA (prostate) test', 'Not automatic: men aged 55–69 should discuss the pros and cons with a doctor first.', 'Discuss');
+            if (has(r, 'tobacco')) add('cancer', 'search', 'Mouth and throat check', 'Tobacco users have a high risk of oral cancer. And quitting is the single best thing you can do.', 'Every year', 'tobacco use');
+
+            /* Other checks */
+            add('other', 'drop', 'Blood count (CBC)', 'Checks for anaemia, very common in India, especially in women.', f && age < 50 ? 'Every 1–2 years' : 'Every 2–3 years');
+            if (thy) add('other', 'flask', 'Thyroid (TSH)', 'To keep your thyroid dose right.', 'Every 6–12 months', 'thyroid problem');
+            else if (f && age >= 30) add('other', 'flask', 'Thyroid (TSH)', 'Thyroid problems are common in women and easy to miss.', 'Every 5 years, or if symptoms');
+            if (has(r, 'veg') || has(r, 'metformin') || age >= 50) add('other', 'syringe', 'Vitamin B12', 'Low B12 causes tiredness and tingling. <a href="b12-check.html" style="color:var(--green-dark);font-weight:700;text-decoration:underline">Take the B12 check</a>.', 'Every 1–2 years', has(r, 'veg') ? 'vegetarian diet' : has(r, 'metformin') ? 'metformin / acidity tablets' : 'age 50+');
+            if (dm) add('other', 'eye', 'Diabetic eye check (retina)', 'Diabetes can damage the retina before vision changes.', 'Every year', 'diabetes');
+            else if (age >= 40) add('other', 'eye', 'Eye check', 'Vision, eye pressure (glaucoma) and cataract.', 'Every 2 years');
+            if (dm) add('other', 'target', 'Foot check', 'Feeling and pulses in the feet, to prevent ulcers.', 'Every year', 'diabetes');
+            add('other', 'check', 'Dental check-up', 'Gum disease is linked with diabetes and heart disease.', 'Every year');
+            if ((f && age >= 65) || (!f && age >= 65)) add('other', 'bone', 'Bone density (DEXA)', f ? 'Screens for osteoporosis in women 65 and over.' : 'Consider from age 70, or earlier with risk factors.', f ? 'Every 2 years or as advised' : 'From 70, as advised');
+            else if (f && age === 50) add('other', 'bone', 'Bone density (DEXA)', 'After menopause, if you have risk factors such as low weight, steroids or a past fracture.', 'Discuss');
+            if (age >= 65) add('other', 'user', 'Hearing and memory check', 'Small changes are easier to manage when caught early.', 'Every year');
+
+            /* Vaccines */
+            add('vacc', 'syringe', 'Flu vaccine', 'Especially important if you are over 50 or have diabetes, BP, heart or lung disease.', 'Every year');
+            add('vacc', 'syringe', 'Tetanus (Td / Tdap)', 'A booster keeps protection up.', 'Every 10 years');
+            if (age < 30) add('vacc', 'syringe', 'HPV vaccine', 'Protects against cervical and other cancers; best given up to age 26.', 'If not taken');
+            add('vacc', 'syringe', 'Hepatitis B', 'If you have never been vaccinated or tested immune.', 'If not taken');
+            if (age >= 50) add('vacc', 'syringe', 'Shingles vaccine', 'Recommended from 50 to prevent shingles and its nerve pain.', 'Ask');
+            if (age >= 65 || dm || htn) add('vacc', 'syringe', 'Pneumonia (pneumococcal) vaccine', 'For adults 65+ and those with chronic conditions.', 'Ask', age >= 65 ? '' : 'chronic condition');
+
+            /* Usually not needed */
+            add('skip', 'x', 'Vitamin D for everyone', 'Not useful as a routine test unless you have bone problems, symptoms or specific risks.', 'Only if advised');
+            if (!heartRisk) add('skip', 'x', 'Routine TMT / stress test or yearly ECG', 'In people without symptoms or risk factors, these add little and can lead to false alarms.', 'Only if advised');
+            add('skip', 'x', 'Large “full-body” packages', 'Dozens of tests often throw up borderline results that cause worry and more tests. Targeted tests are better.', 'Skip');
+            return G;
+        }
+
+        var TITLES = { heart: ['activity', 'Heart & metabolic health'], cancer: ['shield', 'Cancer screening'], other: ['clipboard', 'Other checks'], vacc: ['syringe', 'Vaccines to ask about'], skip: ['x', 'Usually not needed routinely'] };
+
+        function show(a) {
+            var G = plan(a), total = 0, personal = 0;
+            var html = '<div class="verdict info no-print"><div class="v-ic">' + U.icon('clipboard') + '</div><div><h3>Your check-up plan</h3><p>Based on your age, sex and risk factors. Items marked in amber were added because of something you told us.</p></div></div>';
+            Object.keys(TITLES).forEach(function (g) {
+                if (!G[g].length) return;
+                html += '<div class="plan-group"><h3>' + U.icon(TITLES[g][0]) + ' ' + TITLES[g][1] + ' <span class="count">' + G[g].length + '</span></h3>';
+                G[g].forEach(function (it) {
+                    if (g !== 'skip') total++;
+                    if (it.because) personal++;
+                    html += '<div class="plan-item' + (it.because ? ' why-risk' : '') + '"><span class="pi-ic">' + U.icon(it.ic) + '</span><div><h4>' + it.name + '</h4><p>' + it.why +
+                        (it.because ? ' <strong style="color:var(--amber)">Because: ' + it.because + '.</strong>' : '') + '</p></div><span class="freq">' + it.freq + '</span></div>';
+                });
+                html += '</div>';
+            });
+            html += '<div class="result-actions no-print">' +
+                '<a class="btn btn-primary" href="book.html?reason=' + encodeURIComponent('General health check-up') + '" data-track="book_click">' + U.icon('calendar-check') + ' Consult ' + DOC.name + '</a>' +
+                '<button type="button" class="btn btn-ghost" id="printBtn">' + U.icon('print') + ' Print / save PDF</button>' +
+                '<button type="button" class="btn btn-ghost" id="retake">' + U.icon('refresh') + ' Start again</button></div>' +
+                '<a class="quiet-link no-print" href="https://www.google.com/search?q=general+physician+near+me" target="_blank" rel="noopener">or look for other general physicians near you</a>' +
+                '<p class="disclaimer">' + U.icon('info') + ' This plan is general information, not medical advice or a diagnosis. If you have symptoms, don’t wait for a scheduled check-up: see a doctor. Your doctor may recommend different tests based on your history.</p>';
+            var res = document.getElementById('result');
+            res.innerHTML = html; res.classList.add('show');
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+            document.getElementById('retake').addEventListener('click', function () {
+                res.classList.remove('show'); document.getElementById('quiz').style.display = ''; quiz.reset();
+            });
+            res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            U.track('tool_complete', { tool: 'checkup-planner', result: 'age' + a.age + '-' + a.sex, items: total, personal: personal });
+        }
+
+        var quiz = Quiz.run({ mount: document.getElementById('quiz'), tool: 'checkup-planner', questions: questions, onDone: show });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | Epilonge Clinic, Pandesara, Surat</title>
+    <meta name="description" content="Book an in-clinic or online video consultation with Dr Dhwaneel Jariwala, general physician, Surat. Pick a day and time; confirm on WhatsApp.">
+    <link rel="canonical" href="https://opd.medcortico.com/epilongeclinic/book.html">
+    <meta name="theme-color" content="#1f4d3a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Epilonge Clinic">
+    <meta property="og:title" content="Book an Appointment | Epilonge Clinic, Surat">
+    <meta property="og:description" content="In-clinic or online consultation with Dr Dhwaneel Jariwala. Choose a slot and confirm on WhatsApp.">
+    <meta property="og:url" content="https://opd.medcortico.com/epilongeclinic/book.html">
+    <meta property="og:image" content="https://opd.medcortico.com/epilongeclinic/photos/og-home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="photos/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":"https://opd.medcortico.com/epilongeclinic/"},
+      {"@type":"ListItem","position":2,"name":"Book an appointment","item":"https://opd.medcortico.com/epilongeclinic/book.html"}]}
+    </script>
+</head>
+<body>
+    <nav id="navbar" aria-label="Main"></nav>
+
+    <header class="page-header">
+        <div class="orb orb-green"></div><div class="orb orb-sand"></div>
+        <div class="wrap">
+            <div class="crumbs"><a href="index.html">Home</a> / Book</div>
+            <h1>Book an <span class="text-gradient">appointment</span></h1>
+            <p>Pick a consultation type, a day and a time. Your request opens in WhatsApp, already filled in, and the clinic confirms your slot.</p>
+        </div>
+    </header>
+
+    <section class="section" style="padding-top:60px">
+        <div class="wrap booking-layout">
+            <form class="panel" id="bookForm" novalidate>
+                <div id="flow">
+                    <div class="step" id="stepMode">
+                        <div class="step-label"><span class="step-num">1</span> Consultation type</div>
+                        <div class="choice-grid">
+                            <button type="button" class="choice" data-mode="clinic" aria-pressed="false">
+                                <div class="ch-top"><h4><i data-i="clinic"></i> In-clinic</h4><span class="price" data-fee="clinic">₹200</span></div>
+                                <p>Epilonge Clinic, Pandesara, Surat. Examination, BP and sugar checks, report review.</p>
+                            </button>
+                            <button type="button" class="choice" data-mode="online" aria-pressed="false">
+                                <div class="ch-top"><h4><i data-i="video"></i> Online video</h4><span class="price" data-fee="online">₹200</span></div>
+                                <p>From home. Good for report reviews, follow-ups and weight or sugar plans.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="step hidden" id="stepDate">
+                        <div class="step-label"><span class="step-num">2</span> Choose a day</div>
+                        <div class="date-strip" id="dateStrip" role="listbox" aria-label="Available days"></div>
+                    </div>
+
+                    <div class="step hidden" id="stepSlot">
+                        <div class="step-label"><span class="step-num">3</span> Choose a time</div>
+                        <div id="slotWrap"></div>
+                        <p class="hint">Times are in IST. Slots are about <span id="slotLen">15</span> minutes; the clinic confirms the exact time on WhatsApp.</p>
+                    </div>
+
+                    <div class="step hidden" id="stepDetails">
+                        <div class="step-label"><span class="step-num">4</span> Patient details</div>
+                        <div class="field-row">
+                            <div class="field"><label for="pName">Patient's full name</label><input id="pName" autocomplete="name" required placeholder="Full name"></div>
+                            <div class="field"><label for="pPhone">Mobile number</label><input id="pPhone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="10-digit mobile"></div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field"><label for="pAge">Age</label><input id="pAge" type="number" min="0" max="110" inputmode="numeric" placeholder="Years"></div>
+                            <div class="field"><label for="pVisit">Visit type</label>
+                                <select id="pVisit"><option>First consultation</option><option>Follow-up</option><option>Report review</option></select>
+                            </div>
+                        </div>
+                        <div class="field"><label for="pConcern">Reason for visit</label>
+                            <select id="pConcern">
+                                <option value="">Select…</option>
+                                <option>Weight loss / weight management</option>
+                                <option>Diabetes or prediabetes</option>
+                                <option>Blood pressure</option>
+                                <option>Cholesterol</option>
+                                <option>Thyroid</option>
+                                <option>Fatty liver</option>
+                                <option>General health check-up</option>
+                                <option>Report interpretation</option>
+                                <option>Vitamin B12 / vitamin deficiency</option>
+                                <option>Tiredness / low energy</option>
+                                <option>Fever, cough or infection</option>
+                                <option>Acidity / stomach problem</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="field"><label for="pNotes">Anything else? <span style="font-weight:500;color:var(--muted)">(optional)</span></label><textarea id="pNotes" rows="3" placeholder="Symptoms, how long, current medicines…"></textarea></div>
+                        <p class="hint" id="onlineHint" style="display:none"><i data-i="wa"></i> After you send this, share photos or PDFs of your reports in the same WhatsApp chat. The video link is sent before your slot.</p>
+                    </div>
+
+                    <div class="step hidden" id="stepSend">
+                        <div class="step-label"><span class="step-num">5</span> Confirm</div>
+                        <div class="summary-box"><dl id="summary"></dl></div>
+                        <button type="submit" class="btn btn-wa btn-lg" id="sendBtn" style="width:100%" disabled><i data-i="wa"></i> Send booking request on WhatsApp</button>
+                        <p class="hint" id="formError" role="alert" style="color:var(--danger);font-weight:600;margin-top:.8rem"></p>
+                        <p class="hint" style="text-align:center;margin-top:.8rem">Prefer to talk? <a data-href="tel" data-track="call_click" style="color:var(--green-dark);font-weight:700">Call <span data-fact="phoneDisplay"></span></a></p>
+                    </div>
+                </div>
+
+                <div class="done-box hidden step" id="stepDone" tabindex="-1">
+                    <div class="v-ic"><i data-i="check"></i></div>
+                    <h2>Almost done: press send in WhatsApp</h2>
+                    <p>Your request is filled in on WhatsApp. Once you send it, the clinic replies to confirm the slot. Your slot isn't booked until they confirm.</p>
+                    <div class="summary-box" style="margin-top:1.4rem;text-align:left"><dl id="doneSummary"></dl></div>
+                    <div class="result-actions">
+                        <a class="btn btn-wa" id="resendBtn" target="_blank" rel="noopener"><i data-i="wa"></i> Open WhatsApp again</a>
+                        <button type="button" class="btn btn-ghost" id="icsBtn"><i data-i="download"></i> Add to calendar</button>
+                    </div>
+                    <p class="hint" style="margin-top:1.2rem"><button type="button" class="btn btn-ghost btn-sm" id="editBtn"><i data-i="arrow-left"></i> Change details</button></p>
+                </div>
+            </form>
+
+            <aside class="side-sticky">
+                <div class="fee-card offline" style="padding:1.8rem">
+                    <h3 style="font-size:1.15rem;margin-bottom:1rem">Clinic timings</h3>
+                    <div class="status-line" data-status="clinic"></div>
+                    <table class="sched-table" style="margin-bottom:.4rem"><tbody data-sched="clinic"></tbody></table>
+                    <h3 style="font-size:1.15rem;margin:1.2rem 0 1rem">Online timings</h3>
+                    <div class="status-line" data-status="online"></div>
+                    <table class="sched-table" style="margin:0"><tbody data-sched="online"></tbody></table>
+                </div>
+                <div class="card" style="padding:1.8rem">
+                    <h3 style="font-size:1.15rem"><i data-i="report" style="color:var(--green)"></i> Bring with you</h3>
+                    <ul class="tick-list" style="margin:1rem 0 0">
+                        <li><i data-i="check"></i> Recent blood test reports</li>
+                        <li><i data-i="check"></i> Current prescriptions and supplements</li>
+                        <li><i data-i="check"></i> Home BP or sugar readings, if you take them</li>
+                        <li><i data-i="check"></i> Your questions, written down</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <footer data-auto></footer>
+    <script src="assets/site.js"></script>
+    <script>
+    (function () {
+        var C = window.CLINIC, U = window.SiteUtil, DOC = C.doctors[0];
+        var state = { mode: null, date: null, slot: null, doc: DOC };
+        var $ = function (id) { return document.getElementById(id); };
+        $('slotLen').textContent = C.slotMinutes;
+
+        function show(id, on) { $(id).classList.toggle('hidden', !on); }
+        function sameDay(a, b) { return a.toDateString() === b.toDateString(); }
+        function fmtDate(d) { return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }); }
+        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+        function pickMode(mode) {
+            state.mode = mode; state.date = null; state.slot = null;
+            document.querySelectorAll('[data-mode]').forEach(function (b) {
+                var on = b.getAttribute('data-mode') === mode;
+                b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+            });
+            $('onlineHint').style.display = mode === 'online' ? 'block' : 'none';
+            buildDates();
+            show('stepDate', true); show('stepSlot', false); show('stepDetails', false); show('stepSend', false);
+            update();
+        }
+
+        function slotsFor(mode, date) {
+            var now = new Date(), out = [];
+            U.sessionsOn(mode, date, state.doc).forEach(function (s) {
+                var list = [];
+                for (var m = U.toMin(s.start); m + C.slotMinutes <= U.toMin(s.end); m += C.slotMinutes) {
+                    var past = sameDay(date, now) && m <= now.getHours() * 60 + now.getMinutes() + 30;
+                    list.push({ min: m, past: past });
+                }
+                out.push({ session: s, slots: list });
+            });
+            return out;
+        }
+
+        function buildDates() {
+            var strip = $('dateStrip'); strip.innerHTML = '';
+            var today = new Date(); today.setHours(0, 0, 0, 0);
+            for (var i = 0, shown = 0; i < 30 && shown < 14; i++) {
+                var d = new Date(today); d.setDate(today.getDate() + i);
+                var free = slotsFor(state.mode, d).some(function (g) { return g.slots.some(function (s) { return !s.past; }); });
+                if (!free) continue;
+                shown++;
+                var b = document.createElement('button');
+                b.type = 'button'; b.className = 'date-btn'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false');
+                b.innerHTML = '<small>' + (i === 0 ? 'Today' : i === 1 ? 'Tmrw' : U.DAY_SHORT[d.getDay()]) + '</small><b>' + d.getDate() + '</b><small>' + d.toLocaleDateString('en-IN', { month: 'short' }) + '</small>';
+                b.setAttribute('aria-label', fmtDate(d));
+                (function (day, btn) { btn.addEventListener('click', function () { pickDate(day, btn); }); })(d, b);
+                strip.appendChild(b);
+            }
+            strip.scrollLeft = 0;
+        }
+
+        function pickDate(d, btn) {
+            state.date = d; state.slot = null;
+            document.querySelectorAll('.date-btn').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-selected', 'false'); });
+            btn.classList.add('on'); btn.setAttribute('aria-selected', 'true');
+            var wrap = $('slotWrap'); wrap.innerHTML = '';
+            slotsFor(state.mode, d).forEach(function (g) {
+                if (!g.slots.some(function (s) { return !s.past; })) return;
+                var s = g.session, start = U.toMin(s.start);
+                var label = start < 12 * 60 ? 'Morning' : start < 16 * 60 ? 'Afternoon' : 'Evening';
+                var grp = document.createElement('div'); grp.className = 'slot-group';
+                grp.innerHTML = '<h5>' + label + ' · ' + U.fmtTime(start) + ' – ' + U.fmtTime(U.toMin(s.end)) + '</h5>';
+                var box = document.createElement('div'); box.className = 'slots';
+                g.slots.forEach(function (sl) {
+                    if (sl.past) return; /* hide past slots today */
+                    var b = document.createElement('button');
+                    b.type = 'button'; b.className = 'slot'; b.textContent = U.fmtTime(sl.min);
+                    b.addEventListener('click', function () {
+                        document.querySelectorAll('.slot').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+                        b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); state.slot = sl.min;
+                        show('stepDetails', true); show('stepSend', true); update();
+                        if (window.innerWidth < 900) $('stepDetails').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                    box.appendChild(b);
+                });
+                grp.appendChild(box); wrap.appendChild(grp);
+            });
+            show('stepSlot', true); show('stepDetails', false); show('stepSend', false); update();
+        }
+
+        function valid() {
+            var phone = $('pPhone').value.replace(/\D/g, '');
+            return state.mode && state.date && state.slot !== null && $('pName').value.trim().length > 1 && phone.length >= 10;
+        }
+
+        function rows() {
+            var m = state.mode ? U.modeOf(state.mode, state.doc) : null;
+            return [
+                ['Doctor', state.doc.name],
+                ['Type', m ? m.name : '—'],
+                ['Fee', m ? U.rupees(m.fee) + ' · ' + m.payNote.toLowerCase() : '—'],
+                ['Day', state.date ? fmtDate(state.date) : '—'],
+                ['Time', state.slot !== null ? U.fmtTime(state.slot) : '—'],
+                ['Where', m ? m.where : '—']
+            ];
+        }
+        function renderRows(el) { el.innerHTML = rows().map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join(''); }
+
+        function update() {
+            renderRows($('summary'));
+            $('sendBtn').disabled = !valid();
+            $('formError').textContent = '';
+        }
+
+        function message() {
+            var m = U.modeOf(state.mode, state.doc);
+            var lines = [
+                'Hello Doctor, I would like to book an appointment.',
+                '',
+                '*Doctor:* ' + state.doc.name,
+                '*Type:* ' + m.name + ' (' + U.rupees(m.fee) + ')',
+                '*Day:* ' + fmtDate(state.date),
+                '*Time:* ' + U.fmtTime(state.slot),
+                '',
+                '*Patient:* ' + $('pName').value.trim() + ($('pAge').value ? ', ' + $('pAge').value + ' yrs' : ''),
+                '*Mobile:* ' + $('pPhone').value.trim(),
+                '*Visit:* ' + $('pVisit').value
+            ];
+            if ($('pConcern').value) lines.push('*Reason:* ' + $('pConcern').value);
+            if ($('pNotes').value.trim()) lines.push('*Notes:* ' + $('pNotes').value.trim());
+            lines.push('', 'Please confirm the slot. Thank you.');
+            return lines.join('\n');
+        }
+
+        /* .ics so the patient can hold the slot in their calendar (times are IST) */
+        function downloadICS() {
+            var m = U.modeOf(state.mode, state.doc), d = state.date;
+            function stamp(min) {
+                var h = Math.floor(min / 60), mm = min % 60;
+                return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + 'T' + String(h).padStart(2, '0') + String(mm).padStart(2, '0') + '00';
+            }
+            var now = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            var ics = [
+                'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Epilonge Clinic//Booking//EN', 'CALSCALE:GREGORIAN',
+                'BEGIN:VTIMEZONE', 'TZID:Asia/Kolkata', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0530', 'TZOFFSETTO:+0530', 'TZNAME:IST', 'END:STANDARD', 'END:VTIMEZONE',
+                'BEGIN:VEVENT',
+                'UID:' + Date.now() + '@epilongeclinic',
+                'DTSTAMP:' + now,
+                'DTSTART;TZID=Asia/Kolkata:' + stamp(state.slot),
+                'DTEND;TZID=Asia/Kolkata:' + stamp(state.slot + C.slotMinutes),
+                'SUMMARY:' + m.name + ' with ' + state.doc.name + ' (to be confirmed)',
+                'LOCATION:' + (state.mode === 'clinic' ? C.address.replace(/,/g, '\\,') : 'Online video call (link on WhatsApp)'),
+                'DESCRIPTION:Requested via WhatsApp. Wait for the clinic to confirm. Fee ' + U.rupees(m.fee) + '. Phone ' + C.phoneDisplay + '.',
+                'END:VEVENT', 'END:VCALENDAR'
+            ].join('\r\n');
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+            a.download = 'epilonge-appointment.ics';
+            document.body.appendChild(a); a.click(); a.remove();
+        }
+
+        document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { pickMode(b.getAttribute('data-mode')); }); });
+        ['pName', 'pPhone', 'pAge', 'pVisit', 'pConcern', 'pNotes'].forEach(function (id) { $(id).addEventListener('input', update); $(id).addEventListener('change', update); });
+
+        $('bookForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!valid()) { $('formError').textContent = 'Please choose a slot and enter the patient name and a 10-digit mobile number.'; return; }
+            var link = U.waLink(message());
+            window.open(link, '_blank', 'noopener');
+            U.track('booking_complete', { mode: state.mode, reason: $('pConcern').value || 'none' });
+            $('resendBtn').href = link;
+            renderRows($('doneSummary'));
+            show('flow', false); show('stepDone', true);
+            $('stepDone').focus({ preventScroll: true });
+            $('bookForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        $('icsBtn').addEventListener('click', downloadICS);
+        $('editBtn').addEventListener('click', function () { show('stepDone', false); show('flow', true); });
+
+        /* Deep links: ?mode=clinic|online and ?reason=<text from a tool> */
+        var qs = new URLSearchParams(location.search);
+        var reason = qs.get('reason');
+        if (reason) {
+            var sel = $('pConcern'), hit = false;
+            for (var k = 0; k < sel.options.length; k++) {
+                if (sel.options[k].text.toLowerCase() === reason.toLowerCase()) { sel.selectedIndex = k; hit = true; }
+            }
+            if (!hit) {
+                var map = [[/b12|vitamin/i, 'Vitamin B12 / vitamin deficiency'], [/diabet|sugar/i, 'Diabetes or prediabetes'], [/check-?up|screen/i, 'General health check-up'], [/weight/i, 'Weight loss / weight management'], [/report/i, 'Report interpretation']];
+                map.forEach(function (p) { if (!hit && p[0].test(reason)) { for (var j = 0; j < sel.options.length; j++) if (sel.options[j].text === p[1]) { sel.selectedIndex = j; hit = true; } } });
+                $('pNotes').value = 'From health tool: ' + reason;
+            }
+        }
+        var qm = qs.get('mode');
+        if (qm && DOC.modes[qm]) pickMode(qm);
+        update();
+    })();
+    </script>
+</body>
+</html>

@@ -13,10 +13,12 @@ This repo holds client websites for doctors and clinics, one folder per client. 
 
 ## How we work
 
+- **Building a new site? Follow `SITE-SPEC.md`**: kickoff questions, required pages, booking, reel-funnel tools, NMC rules, SEO checklist and definition of done.
+
 - **The user's own instructions come first.** Each new site starts from a client intake form (practice name, doctors, specialisation, fees, schedules, socials, existing site). Treat that form as the source of truth for facts like fees and timings.
 - **Older sites are reference only** for general structure: `evidencehealthcareclinic/` (the most complete; built under the MedCortico / "MC web" banner), `cherishclinics/`, `childbonedoc/`. Borrow patterns, not content or palettes.
 - **Existing client sites are content sources.** Rewrite the content into our design; don't copy their look. When two sources disagree, the intake form wins, then the better existing site. Flag any conflict to the user rather than silently picking.
-- **Never invent facts**: no made-up reviews, patient names, stats, awards or prices. If a client site has testimonials that look like placeholders, leave them out and say so.
+- **Never invent facts**: no made-up patient names, stats, awards or prices. Reviews only if real (Google or supplied by the user); sample reviews only on a pitch build, with the user's OK, marked for replacement (see SITE-SPEC §6). If a client site has testimonials that look like placeholders, leave them out and say so.
 - **Every site gets useful patient tools** relevant to the specialty (symptom checkers, calculators, planners, quizzes), not generic filler.
 
 ## Design principles (all sites)
@@ -28,7 +30,7 @@ This repo holds client websites for doctors and clinics, one folder per client. 
 - Mobile first: sticky bottom action bar (Call / WhatsApp / Book), real `<button>` hamburger menu, 16px inputs, orbs and blur off on phones.
 - Accessibility: visible focus rings, `prefers-reduced-motion` respected, alt text, labels on inputs.
 - SEO: descriptive `<title>` and meta description per page, Open Graph tags, `schema.org` JSON-LD (Physician / MedicalClinic) on the home page.
-- Booking: a step-by-step flow (mode → date → slot → details) driven by the doctor's real schedule. Without a backend, it hands off to WhatsApp with a pre-filled message; no fake payment screens on a site meant to go live.
+- Booking: a step-by-step flow (mode → date → slot → details) driven by the doctor's real schedule. Without a backend it either hands off to WhatsApp with a pre-filled message or shows a mock payment screen; ask the user which for each build, and flag that a mock payment must be replaced before real patients use it.
 - Medical tools always carry a short "not a diagnosis" note and red-flag / emergency guidance where it matters.
 - Footer credit: "Built by MedCortico".
 

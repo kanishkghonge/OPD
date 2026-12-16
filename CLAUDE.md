@@ -13,6 +13,7 @@ This repo holds client websites for doctors and clinics, one folder per client. 
 
 ## How we work
 
+- **Full SEO & performance pass: `SEO-PERFORMANCE-GUIDE.md`, only when the user asks for it on a named site.** Never run it across all sites or as part of a normal build.
 - **Building a new site? Follow `SITE-SPEC.md`**: kickoff questions, required pages, booking, reel-funnel tools, NMC rules, SEO checklist and definition of done.
 
 - **The user's own instructions come first.** Each new site starts from a client intake form (practice name, doctors, specialisation, fees, schedules, socials, existing site). Treat that form as the source of truth for facts like fees and timings.
